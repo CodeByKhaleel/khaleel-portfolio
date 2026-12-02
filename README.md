@@ -9,8 +9,6 @@ The site presents the portfolio owner’s background, experience, education, cer
 | Route | Page |
 | --- | --- |
 | `/` | Home |
-| `/about/` | About and education |
-| `/experience/` | Experience |
 | `/projects/` | Project index |
 | `/contact/` | Contact |
 | `/projects/repeatable-workflows/` | Turning Repetitive Submissions into Repeatable Workflows |
@@ -102,4 +100,4 @@ The production domain is [https://www.mohammed-khaleelullah.in](https://www.moha
 
 ## Privacy
 
-This repository contains the website and approved public-facing portfolio content. Private source material, certificates, résumé files, and profile notes are excluded from the repository.
+This repository contains the website and approved public-facing portfolio content. Private source material, certificates, and profile notes are excluded from the repository. The public résumé served by the site lives at `public/resume.pdf`; keep it in sync with the current résumé.
