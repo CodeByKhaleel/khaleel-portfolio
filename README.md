@@ -15,7 +15,6 @@ The site presents the portfolio owner’s background, experience, education, cer
 | `/projects/university-data-collection/` | University Course and Intake Data Collection |
 | `/projects/entry-requirement-monitoring/` | University Entry Requirement Monitoring |
 | `/projects/partner-priority-dashboard/` | Education Partner Priority Dashboard |
-| `/projects/retail-operations-dashboard/` | Retail Operations Dashboard (public mockup) |
 
 The site also exports technical endpoints for `robots.txt`, `sitemap.xml`, and the site icon.
 
