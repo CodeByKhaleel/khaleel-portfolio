@@ -8,6 +8,7 @@ const publicPaths = [
   "/projects/entry-requirement-monitoring/",
   "/projects/partner-priority-dashboard/",
   "/projects/retail-operations-dashboard/",
+  "/contact/",
 ];
 
 export const dynamic = "force-static";
