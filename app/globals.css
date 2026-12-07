@@ -1074,3 +1074,29 @@ a.project-card:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba
   .lantern-group { transition: transform 160ms ease, box-shadow 180ms ease; }
   body { transition: background-color 180ms ease, color 180ms ease; }
 }
+
+/* Resume buttons inside the dark contact panel: keep both themes readable. */
+.contact-panel .resume-actions .button--sand,
+.contact-panel .button--sand {
+  background: #f8e0b8 !important;
+  border-color: #f8e0b8 !important;
+  color: #1f2937 !important;
+}
+.contact-panel .resume-actions .button--sand:hover,
+.contact-panel .button--sand:hover {
+  background: #fff1d6 !important;
+  border-color: #fff1d6 !important;
+  color: #1f2937 !important;
+}
+.contact-panel .resume-actions .button--secondary,
+.contact-panel .button--secondary {
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #0f4d3f !important;
+}
+.contact-panel .resume-actions .button--secondary:hover,
+.contact-panel .button--secondary:hover {
+  background: #f3f7f4 !important;
+  border-color: #f3f7f4 !important;
+  color: #0f4d3f !important;
+}
