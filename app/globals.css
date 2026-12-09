@@ -1315,3 +1315,24 @@ img.tool-mark { object-fit: contain; }
 .site-footer .footer-updated { font-size: 15px; }
 [data-theme="dark"] .footer-links a { color: #e6f6ea; }
 [data-theme="dark"] .footer-links a:hover { color: #8dff9b; }
+
+/* ---- Query playground ---- */
+.pg-body { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 16px; padding: 16px; }
+.pg-side { font-size: 12px; }
+.pg-label { margin: 0 0 8px; color: #5f8a79; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+.pg-schema { display: grid; gap: 10px; margin: 0 0 20px; padding: 0; list-style: none; }
+.pg-schema li { display: grid; gap: 2px; } .pg-schema b { color: #5fe3b4; font-weight: 500; } .pg-schema span { color: #8fb8a6; line-height: 1.5; }
+.pg-presets { display: grid; gap: 6px; }
+.pg-presets button { padding: 8px 10px; border: 1px solid #1f3a31; border-radius: 8px; color: #d7efe4; background: transparent; font: 500 12px "IBM Plex Mono", monospace; text-align: left; cursor: pointer; transition: background .2s, border-color .2s; }
+.pg-presets button:hover { border-color: #5fe3b4; background: #0f2a22; }
+.pg-main { min-width: 0; }
+.pg-editor { display: block; width: 100%; resize: vertical; padding: 14px; border: 1px solid #1f3a31; border-radius: 12px; color: #e6f6ea; background: #081611; font: 13px/1.7 "IBM Plex Mono", monospace; tab-size: 2; }
+.pg-editor:focus { outline: 2px solid #5fe3b4; outline-offset: 0; }
+.pg-actions { display: flex; align-items: center; gap: 14px; margin: 12px 0; color: #5f8a79; font-size: 12px; }
+.pg-run { padding: 8px 16px; border: 0; border-radius: 8px; color: #0b1f19; background: #5fe3b4; font: 600 13px "IBM Plex Mono", monospace; cursor: pointer; }
+.pg-run:hover { background: #8dfad0; }
+.pg-meta { margin: 0 0 8px; color: #8fb8a6; font-size: 12px; }
+.pg-error { margin: 0; padding: 12px 14px; border-radius: 10px; color: #ffc46b; background: rgb(255 196 107 / 10%); font-size: 13px; line-height: 1.6; }
+.pg .console-table td.is-num { text-align: right; font-variant-numeric: tabular-nums; }
+.pg .console-table { color: #d7efe4; }
+@media (max-width: 860px) { .pg-body { grid-template-columns: 1fr; } .pg-presets { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); } }
