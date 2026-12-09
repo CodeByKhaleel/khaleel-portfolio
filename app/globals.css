@@ -406,11 +406,20 @@ a.project-card:hover { transform: translateY(-3px); border-color: rgba(15,77,63,
 .metric-card { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
 .metric-card strong { display: block; color: var(--forest); font-family: Manrope, sans-serif; font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -.05em; }
 .metric-card span { display: block; margin-top: 7px; color: var(--muted); font-size: 12px; }
-.metric-info { position: relative; display: inline-flex; vertical-align: middle; align-items: center; justify-content: center; width: 18px; height: 18px; margin-left: 3px; padding: 0; border: 0; border-radius: 50%; color: var(--forest); background: transparent; cursor: help; }
-.metric-info svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.metric-tooltip { position: absolute; z-index: 20; left: 50%; bottom: calc(100% + 10px); width: min(300px, calc(100vw - 40px)); padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: var(--surface, #fff); box-shadow: 0 12px 32px rgb(20 35 28 / 18%); font-size: 12px; font-weight: 400; line-height: 1.5; text-align: left; letter-spacing: 0; white-space: normal; opacity: 0; visibility: hidden; transform: translate(-50%, 4px); transition: opacity .16s ease, transform .16s ease, visibility .16s ease; pointer-events: none; }
-.metric-info:hover .metric-tooltip, .metric-info:focus-visible .metric-tooltip { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.metric-info-wrap { position: relative; display: inline-flex; align-items: center; }
+.metric-info { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; color: var(--forest); background: transparent; cursor: help; }
+.metric-info svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.metric-tooltip { position: absolute; z-index: 20; left: 50%; bottom: calc(100% + 10px); display: block; width: min(340px, calc(100vw - 40px)); padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: var(--surface, #fff); box-shadow: 0 12px 32px rgb(20 35 28 / 18%); font-size: 12px; font-weight: 400; line-height: 1.55; text-align: left; letter-spacing: 0; white-space: normal; opacity: 0; visibility: hidden; transform: translate(calc(-50% + var(--tip-shift, 0px)), 4px); transition: opacity .16s ease, transform .16s ease, visibility .16s ease; pointer-events: none; }
+.metric-info-wrap:hover .metric-tooltip, .metric-info-wrap:focus-within .metric-tooltip, .metric-info-wrap.is-open .metric-tooltip { opacity: 1; visibility: visible; transform: translate(calc(-50% + var(--tip-shift, 0px)), 0); }
+.metric-tooltip .tt-title { display: block; margin-bottom: 8px; font-weight: 700; }
+.metric-tooltip .tt-block { display: block; padding: 8px 0; border-block: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.metric-tooltip .tt-foot { display: block; margin-top: 8px; color: var(--muted); font-size: 11px; }
 .metric-info:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+.fte-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+.fte-chip { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.fte-chip strong { color: var(--forest); font-family: Manrope, sans-serif; font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; }
+.fte-chip small { color: var(--muted); font-size: 12px; }
+@media (max-width: 560px) { .fte-chip { padding: 7px 12px; } .fte-chip strong { font-size: 1rem; } }
 .metric-caption { margin-top: 13px; color: var(--muted); font-size: 11px; }
 
 .process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-block: 28px; }

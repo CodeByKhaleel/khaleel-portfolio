@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import Navigation from "./components/Navigation";
 import SiteFooter from "./components/SiteFooter";
 import CountUpMetrics from "./components/CountUpMetrics";
+import MetricTooltips from "./components/MetricTooltips";
 import { siteUrl } from "./seo";
 
 const profilePageSchema = {
@@ -112,6 +113,7 @@ export default function RootLayout({ children }) {
         <a className="skip-link" href="#main">Skip to content</a>
         <Navigation />
         <CountUpMetrics />
+        <MetricTooltips />
         {children}
         <SiteFooter />
         <Analytics />
