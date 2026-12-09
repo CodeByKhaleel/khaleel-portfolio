@@ -1195,6 +1195,21 @@ html.has-bands body .career-step-top { border-bottom-color: rgb(15 77 63 / 12%);
 .project-row--static:hover { padding-inline: 20px; }
 [data-theme="dark"] .project-row-number { background: #8dff9b; color: #06150b; }
 
+/* career tilt: restore the lift (the borderless pass had flattened the shadow) and make it more noticeable */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.has-bands body .career-step { transition: transform 220ms ease-out, box-shadow 220ms ease-out; }
+  html.has-bands body .career-step.is-tilting { transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-6px) scale(1.025); box-shadow: 0 24px 48px rgba(15, 77, 63, .24); }
+  html.has-bands[data-theme="dark"] body .career-step.is-tilting { box-shadow: 0 24px 48px rgba(0, 0, 0, .5), 0 0 0 1px rgb(141 255 155 / 25%); }
+}
+
+/* career durations */
+.career-when { display: grid; justify-items: end; gap: 5px; }
+.career-duration { padding: 2px 9px; border-radius: 999px; color: var(--forest); background: rgb(15 77 63 / 10%); font: 600 11px "IBM Plex Mono", monospace; letter-spacing: .03em; }
+.career-step--current .career-duration { color: #0b5c46; background: rgb(255 255 255 / 55%); }
+.career-duration-total { color: var(--forest); font-weight: 700; }
+[data-theme="dark"] .career-duration { color: #8dff9b; background: rgb(141 255 155 / 12%); }
+[data-theme="dark"] .career-duration-total { color: #8dff9b; }
+
 /* showcase cards: tech stack as icons */
 .showcase-foot { align-items: flex-end; }
 .showcase-tech { display: grid; gap: 8px; }
