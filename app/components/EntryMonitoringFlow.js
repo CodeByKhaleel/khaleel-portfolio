@@ -60,8 +60,8 @@ export default function EntryMonitoringFlow() {
           <div className="entry-workbench">
             <article className={`entry-ticket${activeStage <= 1 ? " is-active" : " is-complete"}`}>
               <div className="entry-card-kicker"><span className="entry-icon">J</span><span>JIRA · REQUIREMENT UPDATE</span></div>
-              <strong>University entry requirement</strong>
-              <p>Ticket details guide the workflow to the relevant university update.</p>
+              <strong>REQ-1042 · University entry requirement</strong>
+              <p>Masters · nationality: India · English language score. Ticket details guide the workflow to the relevant university update.</p>
               <div className="entry-ticket-meta"><span>CHECKPOINT</span><b>{activeStage === 0 ? "SCHEDULED" : "IN REVIEW"}</b></div>
               <div className="entry-ai-row"><span className="entry-ai-icon">AI</span><span><b>Ticket interpreted</b><small>Update context identified</small></span><i>{activeStage >= 1 ? "✓" : "…"}</i></div>
             </article>
@@ -70,10 +70,10 @@ export default function EntryMonitoringFlow() {
 
             <article className={`entry-compare${activeStage >= 2 ? " is-active" : ""}`}>
               <div className="entry-compare-head"><span className="mono-label">REQUIREMENT CHECK</span><span className="entry-compare-pulse">{activeStage >= 2 ? "COMPARING" : "READY"}</span></div>
-              <div className={`entry-record entry-record--email${activeStage >= 2 ? " entry-record--scanned" : ""}`}><span className="entry-record-icon">✉</span><span><small>UNIVERSITY EMAIL</small><b>Requirement details received</b></span><i>{activeStage >= 2 ? "✓" : "·"}</i></div>
+              <div className={`entry-record entry-record--email${activeStage >= 2 ? " entry-record--scanned" : ""}`}><span className="entry-record-icon">✉</span><span><small>UNIVERSITY EMAIL</small><b>{activeStage >= 2 ? `English test: IELTS ${hasUpdate ? "6.5" : "6.0"} overall` : "Requirement details received"}</b></span><i>{activeStage >= 2 ? "✓" : "·"}</i></div>
               <div className="entry-compare-symbol">↕</div>
-              <div className={`entry-record entry-record--current${activeStage >= 2 ? " entry-record--scanned" : ""}`}><span className="entry-record-icon">▤</span><span><small>EXISTING RECORD</small><b>Current requirement on file</b></span><i>{activeStage >= 2 ? "✓" : "·"}</i></div>
-              <div className={`entry-branch-result${activeStage >= 3 ? " entry-branch-result--ready" : ""}`}><span>{activeStage >= 3 ? (hasUpdate ? "↗" : "✓") : "○"}</span><b>{activeStage >= 3 ? (hasUpdate ? "Update file prepared" : "Ticket completed") : "Comparison routes the next step"}</b></div>
+              <div className={`entry-record entry-record--current${activeStage >= 2 ? " entry-record--scanned" : ""}`}><span className="entry-record-icon">▤</span><span><small>EXISTING RECORD</small><b>{activeStage >= 2 ? "English test: IELTS 6.0 overall" : "Current requirement on file"}</b></span><i>{activeStage >= 2 ? "✓" : "·"}</i></div>
+              <div className={`entry-branch-result${activeStage >= 3 ? " entry-branch-result--ready" : ""}`}><span>{activeStage >= 3 ? (hasUpdate ? "↗" : "✓") : "○"}</span><b>{activeStage >= 3 ? (hasUpdate ? "Update file prepared · IELTS 6.0 → 6.5" : "Ticket completed · no change") : "Comparison routes the next step"}</b></div>
             </article>
           </div>
 
@@ -85,7 +85,7 @@ export default function EntryMonitoringFlow() {
             </div>
           </div>
 
-          <div className="entry-flow-footer"><p aria-live="polite"><span className="entry-live-dot" /> STEP {String(activeStage + 1).padStart(2, "0")} · {stages[activeStage]}<span>{notes[activeStage]}</span></p><span>Illustrative workflow · no real ticket or email content</span></div>
+          <div className="entry-flow-footer"><p aria-live="polite"><span className="entry-live-dot" /> STEP {String(activeStage + 1).padStart(2, "0")} · {stages[activeStage]}<span>{notes[activeStage]}</span></p><span>Illustrative workflow · sample data, no real ticket or email content</span></div>
         </div>
       </div>
     </section>

@@ -81,7 +81,7 @@ export default function WorkflowHero() {
             <p className="eyebrow">Workflow design · Data preparation · Automation</p>
             <h1>Turning Repetitive Submissions into Repeatable Workflows</h1>
             <p className="lead">A configurable approach to repeated portal submissions: prepare data once, map each portal’s fields, and automate the form fill.</p>
-            <div className="meta-strip"><span className="meta-chip"><strong>My role</strong> Config model and workflow logic</span><span className="meta-chip"><strong>Scale</strong> 70+ portals</span><span className="meta-chip"><strong>Team</strong> Cross-functional</span></div>
+            <div className="meta-strip"><span className="meta-chip"><strong>My role</strong> Config model and workflow logic</span><span className="meta-chip"><strong>Scale</strong> 125 universities (up from 70+)</span><span className="meta-chip"><strong>Team</strong> Cross-functional</span></div>
           </div>
 
           <div className="portal-demo" aria-label="Interactive sample of configuration filling a portal form">

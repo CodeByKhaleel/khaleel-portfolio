@@ -1144,6 +1144,12 @@ a.project-card:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba
 @media (max-width: 860px) { .console-body { grid-template-columns: 1fr; } .showcase-grid { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .dag-name { font-size: 11px; } .dag li:not(:last-child)::after { left: calc(50% + 18px); width: calc(100% - 36px); } }
 
+/* sample values in the university flow */
+.udata-source-row em { max-width: 60%; color: var(--ink); font-style: normal; font-weight: 600; text-align: right; }
+.udata-source-row.is-scanning em { color: var(--teal); }
+.udata-source-row i { display: none; }
+.udata-record-row span { overflow-wrap: anywhere; }
+
 /* dark theme: project showcase + pipeline text visibility */
 [data-theme="dark"] .showcase-badge { color: #8dff9b; background: rgb(56 217 106 / 14%); border: 1px solid rgb(141 255 155 / 30%); }
 [data-theme="dark"] .showcase-card p, [data-theme="dark"] .showcase-foot, [data-theme="dark"] .showcase-stats dt { color: #b5cfbc; }

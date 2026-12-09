@@ -10,12 +10,13 @@ const stages = [
   { label: "CRM IMPORT", note: "The checked data is ready to support the internal CRM update." },
 ];
 
+// [field key, source label, cleaned value, raw value as shown on the page] · sample data
 const fields = [
-  ["course_name", "Program title", "Course title extracted"],
-  ["intake_dates", "Intake schedule", "Date range normalized"],
-  ["attendance_type", "Attendance", "Study mode mapped"],
-  ["duration", "Course length", "Duration standardized"],
-  ["campus", "Campus details", "Campus name prepared"],
+  ["course_name", "Program title", "Data Science", "M.Sc. Data Science"],
+  ["intake_dates", "Intake schedule", "2026-09, 2027-01", "Sept 2026 / Jan 2027"],
+  ["attendance_type", "Attendance", "Full-time", "FT · on campus"],
+  ["duration", "Course length", "12 months", "1 yr"],
+  ["campus", "Campus details", "London", "Main Campus (London)"],
 ];
 
 export default function UniversityDataFlow() {
@@ -76,7 +77,7 @@ export default function UniversityDataFlow() {
               <div className="udata-browser-dots"><i /><i /><i /><span>university course page</span></div>
               <div className="udata-source-content">
                 <span className="udata-page-label">COURSE INFORMATION</span>
-                {fields.map(([key, sourceLabel], index) => <div className={activeStage === 1 && index === 0 ? "udata-source-row is-scanning" : "udata-source-row"} key={key}><span>{sourceLabel}</span><i /></div>)}
+                {fields.map(([key, sourceLabel, , rawValue], index) => <div className={activeStage === 1 && index === 0 ? "udata-source-row is-scanning" : "udata-source-row"} key={key}><span>{sourceLabel}</span><em>{rawValue}</em></div>)}
               </div>
               <p className="udata-source-caption">Different layouts, one structured collection goal</p>
             </article>
@@ -86,12 +87,12 @@ export default function UniversityDataFlow() {
             <article className={`udata-record-card${activeStage >= 2 ? " is-active" : ""}`}>
               <div className="udata-card-top"><span className="mono-label">STRUCTURED REVIEW FILE</span><span className={`udata-file-status udata-file-status--${activeStage >= 3 ? "ready" : "working"}`}>{activeStage >= 4 ? "READY FOR CRM" : activeStage >= 3 ? "QC COMPLETE" : "PROCESSING"}</span></div>
               <div className="udata-record-head"><span>FIELD</span><span>COLLECTED VALUE</span><span>CHECK</span></div>
-              {fields.map(([key, , outputValue], index) => <div className={`udata-record-row${activeStage >= 2 && index <= activeStage ? " udata-record-row--ready" : ""}`} key={key}><code>{key}</code><span>{outputValue}</span><b>{activeStage >= 3 ? "✓" : activeStage >= 2 && index <= activeStage ? "•" : "—"}</b></div>)}
+              {fields.map(([key, , outputValue], index) => <div className={`udata-record-row${activeStage >= 2 && index <= activeStage ? " udata-record-row--ready" : ""}`} key={key}><code>{key}</code><span>{activeStage >= 2 && index <= activeStage ? outputValue : "—"}</span><b>{activeStage >= 3 ? "✓" : activeStage >= 2 && index <= activeStage ? "•" : "—"}</b></div>)}
               <div className={`udata-qc-banner${activeStage >= 3 ? " udata-qc-banner--ready" : ""}`}><span>{activeStage >= 3 ? "✓" : "○"}</span><div><strong>{activeStage >= 3 ? "Quality check complete" : "Quality review checkpoint"}</strong><small>{activeStage >= 4 ? "Prepared for the CRM import" : "Generated file reviewed before import"}</small></div></div>
             </article>
           </div>
 
-          <div className="udata-flow-footer"><p aria-live="polite"><span className="udata-live-dot" /> STEP {String(activeStage + 1).padStart(2, "0")} · {stages[activeStage].label}<span className="udata-stage-note">{stages[activeStage].note}</span></p><span>Illustrative pipeline · no live CRM records</span></div>
+          <div className="udata-flow-footer"><p aria-live="polite"><span className="udata-live-dot" /> STEP {String(activeStage + 1).padStart(2, "0")} · {stages[activeStage].label}<span className="udata-stage-note">{stages[activeStage].note}</span></p><span>Illustrative pipeline · sample data, no live CRM records</span></div>
         </div>
       </div>
     </section>
