@@ -100,4 +100,13 @@ The production domain is [https://www.mohammed-khaleelullah.in](https://www.moha
 
 ## Privacy
 
-This repository contains the website and approved public-facing portfolio content. Private source material, certificates, and profile notes are excluded from the repository. The public résumé served by the site lives at `public/resume.pdf`; keep it in sync with the current résumé.
+This repository contains the website and approved public-facing portfolio content. Private source material, certificates, and profile notes are excluded from the repository. The public résumé served by the site lives at `public/mohammed_khaleelullah_data_engineer.pdf`; keep it in sync with the current résumé.
+
+### Updating the résumé
+
+There is no backend or CMS to maintain. To publish a new résumé:
+
+1. Export the new PDF and replace `public/mohammed_khaleelullah_data_engineer.pdf` (keep the file name).
+2. Commit and push to `main`. Vercel rebuilds and deploys automatically, usually within a minute.
+
+The footer's "Last updated" month is generated at build time, so it refreshes on every deploy and needs no manual edit. Career durations on the home page are calculated in the browser from the dates in `app/content.json`.
