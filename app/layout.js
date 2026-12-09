@@ -4,6 +4,7 @@ import Navigation from "./components/Navigation";
 import SiteFooter from "./components/SiteFooter";
 import CountUpMetrics from "./components/CountUpMetrics";
 import MetricTooltips from "./components/MetricTooltips";
+import ContactCard from "./components/ContactCard";
 import { ScrollReveal, SectionBands } from "./components/DataStudio";
 import { siteUrl } from "./seo";
 
@@ -115,6 +116,7 @@ export default function RootLayout({ children }) {
         <Navigation />
         <CountUpMetrics />
         <MetricTooltips />
+        <ContactCard />
         <ScrollReveal />
         <SectionBands />
         {children}

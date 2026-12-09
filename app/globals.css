@@ -1150,6 +1150,13 @@ a.project-card:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba
 .udata-source-row i { display: none; }
 .udata-record-row span { overflow-wrap: anywhere; }
 
+/* contact buttons sit inside .social-list on home: keep their own colours */
+.contact-panel .social-list .resume-actions a.button--sand, .contact-panel .resume-actions a.button--sand { color: var(--ink); }
+.contact-panel .social-list .resume-actions a.button--secondary, .contact-panel .resume-actions a.button--secondary { color: var(--forest); }
+.contact-panel .resume-actions a.button--sand:hover { color: var(--ink); }
+[data-theme="dark"] .contact-panel .resume-actions a.button--sand { color: #f2ffed; }
+[data-theme="dark"] .contact-panel .resume-actions a.button--secondary { color: #d9ffe0; }
+
 /* dark theme: project showcase + pipeline text visibility */
 [data-theme="dark"] .showcase-badge { color: #8dff9b; background: rgb(56 217 106 / 14%); border: 1px solid rgb(141 255 155 / 30%); }
 [data-theme="dark"] .showcase-card p, [data-theme="dark"] .showcase-foot, [data-theme="dark"] .showcase-stats dt { color: #b5cfbc; }
@@ -1170,6 +1177,57 @@ a.project-card:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba
 [data-theme="dark"] .tool-mark:not(.tool-mark--glyph) { filter: brightness(1.25) saturate(1.1); }
 .social-list a { display: inline-flex; align-items: center; gap: 8px; }
 .social-icon { width: 16px; height: 16px; flex: none; }
+
+/* contact: Explore my work visible in dark, portrait without frame on an egg shape */
+[data-theme="dark"] .contact-panel .button.button--sand { background: #f8e0b8; border-color: #f8e0b8; color: #1a2a1f; }
+[data-theme="dark"] .contact-panel .button.button--sand:hover { background: #fff1d6; color: #1a2a1f; }
+.contact-portrait-wrap { position: relative; isolation: isolate; }
+.contact-portrait-wrap::before { content: ""; position: absolute; z-index: -1; inset: 8% 0 0; border-radius: 48% 52% 44% 46%; background: rgba(248,224,184,.9); transform: rotate(-5deg); }
+[data-theme="dark"] .contact-portrait-wrap::before { background: rgba(141,255,155,.16); }
+.contact-portrait { width: 170px; height: auto; max-height: 230px; border: 0; border-radius: 0; background: transparent; object-fit: contain; object-position: center bottom; }
+
+/* contact portrait: egg sits exactly behind the photo; photo's bottom follows the egg curve */
+.contact-portrait-wrap { align-self: center; display: block; width: 180px; min-width: 0; }
+.contact-portrait-wrap::before { inset: 10% 0 0 0; border-radius: 50% 50% 50% 50% / 58% 58% 42% 42%; transform: none; }
+.contact-portrait { display: block; width: 100%; height: auto; max-height: none; clip-path: inset(-40% -10% 0 -10% round 0 0 50% 50% / 0 0 30% 30%); }
+@media (max-width: 900px) { .contact-portrait-wrap { width: 150px; } }
+
+/* contact portrait: no background shape, plain cut-out */
+.contact-portrait-wrap::before, [data-theme="dark"] .contact-portrait-wrap::before { display: none; }
+.contact-portrait { clip-path: none; filter: drop-shadow(0 10px 18px rgba(0,0,0,.25)); }
+
+/* contact panel without portrait: text column + one action, resume buttons on their own aligned row */
+.contact-panel { grid-template-columns: 1fr auto; }
+.contact-panel .resume-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 22px; }
+.contact-panel .resume-actions .button { min-height: 44px; justify-content: center; }
+@media (max-width: 700px) { .contact-panel { grid-template-columns: 1fr; } .contact-panel .resume-actions .button { flex: 1 1 140px; } }
+
+/* contact panel: single column, all actions in one aligned row */
+.contact-panel { grid-template-columns: 1fr; }
+.contact-panel .button--outline, [data-theme="dark"] .contact-panel .button.button--outline { border: 1px solid rgba(255,255,255,.55); background: transparent; color: #fff; }
+.contact-panel .button--outline:hover, [data-theme="dark"] .contact-panel .button.button--outline:hover { background: rgba(255,255,255,.12); color: #fff; }
+
+/* Contact: keep the green panel and buttons, but links are clean (no bordered boxes) */
+.contact-panel .social-list { gap: 12px 30px; margin-top: 26px; }
+.contact-panel .social-list a { padding: 4px 0; border: 0; border-radius: 0; background: transparent; font-size: 15px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: rgba(255,255,255,.4); }
+.contact-panel .social-list a:hover { background: transparent; text-decoration-color: currentColor; }
+.contact-panel .button--outline, [data-theme="dark"] .contact-panel .button.button--outline { border: 0; background: rgba(255,255,255,.14); color: #fff; }
+.contact-panel .button--outline:hover, [data-theme="dark"] .contact-panel .button.button--outline:hover { background: rgba(255,255,255,.24); color: #fff; }
+
+/* ---- Contact: no panel, open on the page background ---- */
+.contact-panel, [data-theme="dark"] .contact-panel { display: block; padding: clamp(36px, 6vw, 80px) 0 8px; border: 0 !important; border-top: 1px solid var(--line) !important; border-radius: 0; background: transparent !important; box-shadow: none !important; color: var(--ink); }
+.contact-panel h2 { max-width: 780px; color: var(--ink); font-size: clamp(2.3rem, 5.4vw, 4rem); line-height: 1.04; letter-spacing: -.045em; }
+.contact-panel p { color: var(--muted); }
+.contact-panel .eyebrow, .contact-panel .contact-eyebrow { color: var(--forest) !important; }
+.contact-panel .social-list a { color: var(--ink); text-decoration-color: var(--line); }
+.contact-panel .social-list a:hover { color: var(--forest); text-decoration-color: currentColor; }
+.contact-panel .resume-actions a.button, [data-theme="dark"] .contact-panel .resume-actions a.button { border: 0 !important; color: var(--forest) !important; background: rgb(15 77 63 / 9%) !important; }
+.contact-panel .resume-actions a.button--sand, [data-theme="dark"] .contact-panel .resume-actions a.button--sand { color: #fff !important; background: var(--forest) !important; }
+[data-theme="dark"] .contact-panel .resume-actions a.button { color: #d9ffe0 !important; background: rgb(141 255 155 / 10%) !important; }
+[data-theme="dark"] .contact-panel .resume-actions a.button--sand { color: #06150b !important; background: #8dff9b !important; }
+.contact-panel .resume-actions a.button:hover { filter: brightness(.96); transform: translateY(-1px); }
+[data-theme="dark"] .contact-panel .social-list a { color: #e6f6ea; text-decoration-color: rgb(255 255 255 / 30%); }
+[data-theme="dark"] .contact-panel .social-list a:hover { color: #8dff9b; }
 
 /* ---- Home + projects: tonal section bands in our greens, no outlined cards ---- */
 html.has-bands { --card-fill: rgb(15 77 63 / 6%); --band-alt: linear-gradient(180deg, rgb(15 77 63 / 5%), rgb(16 163 127 / 9%)); }
@@ -1223,3 +1281,19 @@ html.has-bands body .career-step-top { border-bottom-color: rgb(15 77 63 / 12%);
 .tool-mark:not(.tool-mark--glyph) { color: var(--ink); }
 [data-theme="dark"] .tool-mark:not(.tool-mark--glyph) { color: #e6f6ea; }
 img.tool-mark { object-fit: contain; }
+
+/* ---- Contact: two columns, left text + right terminal status card ---- */
+.contact-panel, [data-theme="dark"] .contact-panel { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr); align-items: center; gap: clamp(28px, 5vw, 72px); }
+.contact-card { padding: 22px; border-radius: 16px; color: #d7efe4; background: #0b1f19; box-shadow: 0 18px 44px rgb(15 77 63 / 18%); font-family: "IBM Plex Mono", monospace; }
+.contact-card p { margin: 0; color: inherit; }
+.contact-card-status { display: flex; align-items: center; gap: 10px; color: #fff; font-size: 14px; font-weight: 500; }
+.contact-card-dot { width: 9px; height: 9px; flex: none; border-radius: 50%; background: #5fe3b4; box-shadow: 0 0 0 0 rgb(95 227 180 / 60%); animation: contact-pulse 2s ease-out infinite; }
+@keyframes contact-pulse { to { box-shadow: 0 0 0 10px rgb(95 227 180 / 0%); } }
+.contact-card-time { margin-top: 8px !important; color: #8fb8a6; font-size: 13px; }
+.contact-card-mail { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; padding: 10px 10px 10px 14px; border-radius: 10px; background: #081611; }
+.contact-card-mail a { min-width: 0; overflow-wrap: anywhere; color: #d7efe4 !important; font-size: 13px; text-decoration: none; }
+.contact-card-mail a:hover { color: #5fe3b4 !important; }
+.contact-card-mail button { flex: none; padding: 6px 12px; border: 0; border-radius: 8px; color: #0b1f19; background: #5fe3b4; font: 600 12px "IBM Plex Mono", monospace; cursor: pointer; }
+.contact-card-mail button:hover { background: #8dfad0; }
+@media (prefers-reduced-motion: reduce) { .contact-card-dot { animation: none; } }
+@media (max-width: 860px) { .contact-panel, [data-theme="dark"] .contact-panel { grid-template-columns: 1fr; } .contact-card { max-width: 460px; } }
