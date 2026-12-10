@@ -5,6 +5,7 @@ import { ToolMark } from "../DataStudio";
 import { useTilt } from "./hooks";
 import Modal from "./Modal";
 import CheckpointDemo from "./CheckpointDemo";
+import ConfigEditorDemo from "./ConfigEditorDemo";
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -16,7 +17,7 @@ const EXAMPLE_ROWS = [
   { field: "phone", raw: "00971-50-123-4567", clean: "+971 50 123 4567", rule: "international format" },
   { field: "english_test_taken", raw: "Y", clean: "Yes", rule: "yes/no → portal option" },
   { field: "has_visa_refusal", raw: "false", clean: "No", rule: "boolean → portal option" },
-  { field: "passport_number", raw: "(empty)", clean: "Missing, surfaced before the run", rule: "required by this portal", missing: true },
+  { field: "passport_number", raw: "(empty)", clean: "Missing: the bot pauses here", rule: "user fills it in the portal, clicks Resume, the run continues", missing: true },
 ];
 
 function TiltCard({ className = "", children }) {
@@ -54,7 +55,7 @@ function VideoModal({ open, onClose }) {
   );
 }
 
-export default function WorkflowDesignCards({ hasVideo = false }) {
+export default function WorkflowDesignCards({ hasVideo = false, portalCount }) {
   const [modal, setModal] = useState(null);
   const close = () => setModal(null);
 
@@ -66,13 +67,18 @@ export default function WorkflowDesignCards({ hasVideo = false }) {
           <TiltCard className="design-card--prep">
             <div className="design-card-logos" aria-label="Python and MongoDB"><ToolMark tool={{ icon: "python" }} /><ToolMark tool={{ icon: "mongodb" }} /></div>
             <h3>Prepare data before the run</h3>
-            <p>A Python preparation step reshapes CRM names, dates, country codes, phone numbers, and yes/no values from MongoDB into portal-ready values. Missing fields are surfaced before the browser starts.</p>
+            <p>A Python preparation step reshapes CRM names, dates, country codes, phone numbers, and yes/no values from MongoDB into portal-ready values. If a required field is missing, the bot pauses on it so a person can fill it, then they click Resume and the run continues with the next fields.</p>
             <DataFlowAnimation />
             <div className="design-card-actions"><button type="button" className="button button--secondary" onClick={() => setModal("example")}>See example</button></div>
           </TiltCard>
           <TiltCard>
-            <h3>Let the page determine the branch</h3>
-            <p>Configuration rules check what is actually present on the page, follow relevant answers, and skip questions that do not apply. This lets one workflow cover multiple form paths.</p>
+            <h3>Onboard portals in a workflow editor</h3>
+            <p>I designed the JSON configuration model and the workflow editor used to onboard and edit universities. Each portal is an ordered list of sections and steps, each step an XPath, an action handler and a transform path. Rules such as “section may be unavailable” let one workflow cover several form paths, and changes need no redeploy.</p>
+            <div className="cfg-mini" aria-hidden="true">
+              <div className="cfg-mini-section"><b>Basic Information</b><code>//h5[…='Basic Information']</code></div>
+              <div className="cfg-mini-steps"><span>First Name <em>type</em></span><span>Date of Birth <em>datepicker</em></span><span>Country <em>typeahead</em></span><span className="is-manual">Consent <em>manual</em></span></div>
+            </div>
+            <div className="design-card-actions"><button type="button" className="button button--secondary" onClick={() => setModal("editor")}>See editor</button></div>
           </TiltCard>
           <TiltCard>
             <h3>Design for human checkpoints</h3>
@@ -111,7 +117,17 @@ export default function WorkflowDesignCards({ hasVideo = false }) {
             </tbody>
           </table>
         </div>
-        <p className="wf-modal-foot">Fictional applicant. A missing required field is reported before the browser opens the portal.</p>
+        <ol className="missing-flow" aria-label="What happens when a required field is missing">
+          <li><span>01</span>Bot reaches <code>passport_number</code>, finds no value and pauses</li>
+          <li><span>02</span>The overlay asks the user to fill that field in the portal</li>
+          <li><span>03</span>User fills it and clicks <b>Resume</b></li>
+          <li><span>04</span>The run continues with the next fields</li>
+        </ol>
+        <p className="wf-modal-foot">Fictional applicant and values.</p>
+      </Modal>
+
+      <Modal open={modal === "editor"} onClose={close} title="Onboarding a university through configuration" kicker="Workflow editor · mockup" wide>
+        <ConfigEditorDemo portalCount={portalCount} />
       </Modal>
 
       <Modal open={modal === "checkpoint"} onClose={close} title="A run that pauses for a person, then resumes" kicker="Human checkpoint · step-through" wide>

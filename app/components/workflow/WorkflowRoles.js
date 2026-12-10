@@ -1,6 +1,6 @@
 const WHO = [
   { who: "Me", tone: "mine", items: ["Data pipelines", "Config model & editor", "Conditional form logic", "Playwright improvements", "Handoffs, retries, run status", "FastAPI · Redis", "Analytics dashboards"] },
-  { who: "Teammate", tone: "team", items: ["Chrome extension UI", "Celery", "RabbitMQ", "Initial browser automation"] },
+  { who: "Teammates", tone: "team", items: ["Chrome extension UI", "Celery", "RabbitMQ", "Initial browser automation", "Docker · AWS ECS Fargate", "Firebase auth", "Bitbucket Pipelines CI/CD"] },
   { who: "Manager", tone: "lead", items: ["Human-checkpoint approach", "Managed the work"] },
 ];
 
@@ -26,7 +26,7 @@ export default function WorkflowRoles() {
             <li>Built the Python/FastAPI API pieces, Redis caching of student data, and analytics dashboards showing the project’s impact.</li>
             <li>Handled Jira tickets for improvements and bugs.</li>
           </ul></article>
-          <article className="detail-card"><p className="eyebrow">Team contribution</p><h3>Clear ownership boundaries</h3><p>A teammate built the Chrome extension UI, Celery and RabbitMQ components, and initially implemented the browser automation. My manager proposed the human-checkpoint approach and managed the work.</p></article>
+          <article className="detail-card"><p className="eyebrow">Team contribution</p><h3>Clear ownership boundaries</h3><p>A teammate built the Chrome extension UI, Celery and RabbitMQ components, and initially implemented the browser automation. Teammates also built the platform’s Docker and AWS ECS Fargate deployment, Firebase authentication and Bitbucket Pipelines CI/CD. My manager proposed the human-checkpoint approach and managed the work.</p></article>
         </div>
       </div>
     </section>

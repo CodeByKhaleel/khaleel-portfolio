@@ -8,7 +8,7 @@ const STEPS = [
   { label: "FILL", status: "Running", tone: "run", note: "Automation fills the personal-details page from the transformed record.", log: ["Given name filled", "Date of birth filled", "Nationality filled"] },
   { label: "VERIFY", status: "Running", tone: "run", note: "The portal asks for a one-time code. Automation should not guess or bypass it.", log: ["OTP step detected"] },
   { label: "PAUSED", status: "Paused, waiting for a person", tone: "pause", note: "The run pauses and the overlay tells the person exactly what is needed.", log: ["Run paused · human checkpoint"] },
-  { label: "PERSON", status: "Paused, waiting for a person", tone: "pause", note: "A person enters the code from the applicant’s inbox. Nothing else needs re-entering.", log: ["Code entered by person"] },
+  { label: "PERSON", status: "Paused, waiting for a person", tone: "pause", note: "A person enters the code from the applicant’s inbox, then clicks Resume in the overlay.", log: ["Code entered by person", "Resume clicked"] },
   { label: "RESUMED", status: "Resumed", tone: "ok", note: "Verification passes and the same run picks up where it stopped.", log: ["Verification passed", "Run resumed"] },
   { label: "CONTINUE", status: "Running", tone: "run", note: "The workflow continues to the next configured page.", log: ["Education page filled", "Moved to next step"] },
 ];
@@ -65,7 +65,8 @@ export default function CheckpointDemo() {
             {(step === 2 || step === 3) && (
               <div className="checkpoint-overlay" role="note">
                 <strong>Paused, waiting for a person</strong>
-                <span>Enter the verification code, then the run resumes.</span>
+                <span>Enter the verification code, then click Resume.</span>
+                <span className={`checkpoint-resume${step === 3 ? " is-ready" : ""}`} aria-hidden="true">▶ Resume</span>
               </div>
             )}
           </div>
@@ -76,7 +77,7 @@ export default function CheckpointDemo() {
           <p className="checkpoint-note">{current.note}</p>
           <div className="workflow-log checkpoint-log">
             {logLines.map((line, index) => (
-              <p key={`${line}-${index}`}><span>{TIMES[index] || ""}</span><b className={/paused|detected/i.test(line) ? "log-warning" : /resumed|passed/i.test(line) ? "log-retry" : "log-success"}>{/paused|detected/i.test(line) ? "!" : /resumed/i.test(line) ? "↻" : "✓"}</b> {line}</p>
+              <p key={`${line}-${index}`}><span>{TIMES[index] || ""}</span><b className={/paused|detected/i.test(line) ? "log-warning" : /resumed|passed|resume clicked/i.test(line) ? "log-retry" : "log-success"}>{/paused|detected/i.test(line) ? "!" : /resumed/i.test(line) ? "↻" : "✓"}</b> {line}</p>
             ))}
           </div>
           <div className="checkpoint-nav">

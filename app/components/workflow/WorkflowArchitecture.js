@@ -1,3 +1,5 @@
+import { JsonBlock } from "./jsonHighlight";
+
 // Simplified, generic view of the system. Names, URLs and XPaths are fictional.
 const NODES = [
   { title: "MongoDB", detail: "CRM student data", owner: "mine" },
@@ -10,42 +12,31 @@ const NODES = [
 
 const OWNER_LABEL = { mine: "My work", team: "Teammate", portal: "External site" };
 
+// Same shape as the editor demo: sections, each with a validator XPath and steps.
 const CONFIG_SAMPLE = `{
-  "portal": "northbridge-example",
-  "steps": [
+  "ref": "northbridge-university",
+  "start_url": "https://apply.northbridge.example/portal/",
+  "sections": [
     {
-      "page": "//h2[contains(.,'Personal details')]",
-      "fields": [
-        { "xpath": "//input[@name='givenName']",
-          "source": "first_name", "transform": "title_case" },
-        { "xpath": "//input[@name='dob']",
-          "source": "dob", "transform": "date:DD/MM/YYYY" },
-        { "xpath": "//select[@id='nationality']",
-          "source": "country", "transform": "country_name" }
+      "name": "Basic Information",
+      "validator": "//h5[normalize-space()='Basic Information']",
+      "steps": [
+        { "field": "First Name", "handler": "type",
+          "xpath": "//input[@name='firstName']",
+          "source": "transform.name.firstName", "required": true },
+        { "field": "Date of Birth", "handler": "datepicker",
+          "xpath": "//input[@id='dob']",
+          "source": "transform.dob", "date_format": "DD/MM/YYYY" }
       ]
     },
     {
-      "page": "//h2[contains(.,'Verification')]",
-      "checkpoint": "otp"
-    },
-    {
-      "page": "//h2[contains(.,'Visa history')]",
-      "when": { "source": "has_visa_refusal", "equals": "Yes" },
-      "fields": [ "…" ]
+      "name": "Visa history",
+      "validator": "//h3[contains(.,'Visa history')]",
+      "may_be_unavailable": true,
+      "steps": [ "…" ]
     }
   ]
 }`;
-
-function highlight(line) {
-  const parts = line.split(/("(?:[^"\\]|\\.)*")(\s*:)?/g);
-  const out = [];
-  for (let i = 0; i < parts.length; i += 3) {
-    if (parts[i]) out.push(parts[i]);
-    if (parts[i + 1]) out.push(<span key={i} className={parts[i + 2] ? "workflow-config-key" : "arch-config-str"}>{parts[i + 1]}</span>);
-    if (parts[i + 2]) out.push(parts[i + 2]);
-  }
-  return out;
-}
 
 export default function WorkflowArchitecture() {
   return (
@@ -63,13 +54,11 @@ export default function WorkflowArchitecture() {
                 </li>
               ))}
             </ol>
-            <p className="arch-aside"><span className="arch-tag arch-tag--team">Teammate</span> Job queue (Celery · RabbitMQ) is part of the platform, built by a teammate.</p>
+            <p className="arch-aside"><span className="arch-tag arch-tag--team">Teammate</span> Also part of the platform, built by teammates: job queue (Celery · RabbitMQ), Firebase auth, Docker on AWS ECS Fargate, Bitbucket Pipelines CI/CD.</p>
           </div>
           <figure className="arch-config">
             <figcaption><span className="mono-label">portal config · fictional sample</span></figcaption>
-            <pre className="workflow-config-code arch-config-code" tabIndex={0} aria-label="Trimmed, fictional JSON portal configuration">
-              {CONFIG_SAMPLE.split("\n").map((line, index) => <span key={index}>{highlight(line)}{"\n"}</span>)}
-            </pre>
+            <JsonBlock text={CONFIG_SAMPLE} label="Trimmed, fictional JSON portal configuration" />
           </figure>
         </div>
       </div>
