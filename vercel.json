@@ -1,5 +1,7 @@
 {
   "redirects": [
-    { "source": "/resume.pdf", "destination": "/mohammed_khaleelullah_data_engineer.pdf", "permanent": false }
+    { "source": "/resume.pdf", "destination": "/mohammed_khaleelullah_data_engineer.pdf", "permanent": false },
+    { "source": "/projects/partner-priority-dashboard", "destination": "/projects/retail-operations-dashboard/", "permanent": true },
+    { "source": "/projects/partner-priority-dashboard/", "destination": "/projects/retail-operations-dashboard/", "permanent": true }
   ]
 }

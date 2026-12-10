@@ -1,24 +1,60 @@
-import Link from "next/link";
+import LegacyPage from "../../components/LegacyPage";
+import PartnerHero from "../../components/partner/PartnerHero";
+import PartnerDemo from "../../components/partner/PartnerDemo";
+import PartnerDesignCards from "../../components/partner/PartnerDesignCards";
+import PartnerArchitecture from "../../components/partner/PartnerArchitecture";
+import PartnerLinks from "../../components/partner/PartnerLinks";
+import Ownership from "../../components/workflow/Ownership";
+import TechStack from "../../components/workflow/TechStack";
+import content from "../../content.json";
 import { createRouteMetadata } from "../../seo";
 
 export const metadata = createRouteMetadata({
-  title: "Retail Operations Dashboard",
-  description: "Explore a sample-data retail mockup of Mohammed Khaleelullah's Education Partner Priority Dashboard, featuring filters, charts and workflows.",
+  title: "Education Partner Priority Dashboard",
+  description: "Hackathon-winning partner analytics: a dashboard that mines existing partner, course and search-interest data to rank education partners by priority. AI-assisted build directed by me, code generated with OpenAI Codex.",
   path: "/projects/retail-operations-dashboard/",
 });
 
+const MINE = {
+  title: "Analysis, business logic and product direction",
+  text: "Analysis and business decisions, scoring logic, data mining approach, dashboard design and feature direction, caching decision, iteration after feedback. Code generated with OpenAI Codex.",
+  note: "Data collections provided by my senior manager.",
+};
+
+const STACK = [
+  {
+    label: "I worked on this",
+    tone: "mine",
+    items: [
+      { name: "TypeScript", role: "API and data layer", tools: [{ icon: "typescript" }] },
+      { name: "Node.js", role: "Server runtime", tools: [{ icon: "nodedotjs" }] },
+      { name: "Express", role: "API routes", tools: [{ icon: "express" }] },
+      { name: "MongoDB", role: "Aggregation pipelines", tools: [{ icon: "mongodb" }] },
+      { name: "Redis", role: "Caching pre-computed summaries", tools: [{ icon: "redis" }] },
+      { name: "Firebase", role: "Authentication", tools: [{ icon: "firebase" }] },
+      { name: "Chart.js", role: "Dashboard charts", tools: [{ icon: "chartdotjs" }] },
+      { name: "Tailwind CSS", role: "Styling", tools: [{ icon: "tailwindcss" }] },
+      { name: "Vanilla JavaScript", role: "Frontend", tools: [{ icon: "javascript" }] },
+      { name: "Docker", role: "Packaging", tools: [{ icon: "docker" }] },
+      { name: "Jest", role: "Tests", tools: [{ icon: "jest" }] },
+      { name: "OpenAI Codex", role: "AI coding assistant. Used to generate code from my specs", tools: [{ icon: "openai" }] },
+    ],
+  },
+];
+
 export default function RetailOperationsDashboardPage() {
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
-  return <main id="main">
-    <section className="page-hero"><div className="container">
-      <nav className="breadcrumb" aria-label="Breadcrumb"><Link href="/projects/partner-priority-dashboard/">Partner Priority Dashboard</Link><span aria-hidden="true">/</span><span>Public mockup</span></nav>
-      <p className="eyebrow">Partner dashboard mockup · Sample data</p>
-      <h1>Retail Operations Dashboard</h1>
-      <p className="lead">PulseOps is a public mockup of the Education Partner Priority Dashboard, adapted to a retail setting with sample data.</p>
-    </div></section>
-    <section className="section section--compact"><div className="container retail-detail">
-      <img src={`${basePath}/images/partner-priority-dashboard-preview.png`} alt="Preview of the Retail Operations Dashboard using sample data" />
-      <div><h2 className="section-title">Explore the live dashboard</h2><p>The mockup adapts the partner dashboard use case to a retail setting, using sample data instead of workplace records.</p><p>It explores dashboard design, API architecture, filtering, analytics, chart-driven insights, and fulfillment workflows.</p><div className="button-row"><a className="button" href="https://retail-ops-dashboard-9faf.vercel.app/" target="_blank" rel="noreferrer">Open live dashboard ↗</a><Link className="button button--secondary" href="/projects/partner-priority-dashboard/">Back to the case study</Link></div></div>
-    </div></section>
-  </main>;
+  return (
+    <LegacyPage
+      pageKey="partnerPriorityDashboard"
+      extraSlots={{
+        PARTNER_HERO: <PartnerHero />,
+        PARTNER_DEMO: <PartnerDemo />,
+        PARTNER_DESIGN: <PartnerDesignCards />,
+        PARTNER_ROLES: <Ownership eyebrow="Ownership" title="My contribution." mine={MINE} />,
+        PARTNER_STACK: <TechStack groups={STACK} />,
+        PARTNER_ARCH: <PartnerArchitecture />,
+        PARTNER_LINKS: <PartnerLinks customUrl={content.links?.partnerDashboardCustom || null} />,
+      }}
+    />
+  );
 }
