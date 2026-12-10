@@ -9,12 +9,10 @@ function withBasePath(markup) {
   return cleanMarkup.replace(/(href|src)="\/(?!\/)/g, `$1="${basePath}/`);
 }
 
-export default function LegacyPage({ pageKey, interactiveSlot, interactiveHero, dataCollectionFlow, entryMonitoringFlow, homeDemo, homeApproach, homeProjects, homeRecommendations, partnerDemo, extraSlots = {} }) {
+export default function LegacyPage({ pageKey, interactiveSlot, interactiveHero, dataCollectionFlow, entryMonitoringFlow, homeDemo, homeApproach, homeProjects, homeRecommendations, extraSlots = {} }) {
   let markup = pageContent[pageKey];
   if (typeof markup !== "string") return null;
   markup = fillStats(markup);
-
-  if (pageKey === "partnerPriorityDashboard") markup = markup.replace('</div></section>', '</div></section><!--PARTNER_DEMO-->');
 
   if (pageKey === "home") {
     markup = markup.replace('<section class="section section--compact section-anchor"', '<!--HOME_DEMO--><section class="section section--compact section-anchor"');
@@ -37,7 +35,6 @@ export default function LegacyPage({ pageKey, interactiveSlot, interactiveHero, 
     HOME_APPROACH: homeApproach,
     HOME_PROJECTS: homeProjects,
     HOME_RECOMMENDATIONS: homeRecommendations,
-    PARTNER_DEMO: partnerDemo,
     ...extraSlots,
   };
   const parts = updatedMarkup.split(new RegExp(`<!--(${Object.keys(slots).join("|")})-->`));
