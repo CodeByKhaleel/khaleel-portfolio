@@ -1632,3 +1632,6 @@ img.tool-mark { object-fit: contain; }
 .wf-modal-body, .cfg-body, .cfg-panel, .cfg-json, .cfg-table-wrap, .wf-table-wrap, .arch-config-code { scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior: contain; }
 .wf-modal-body::-webkit-scrollbar, .cfg-body::-webkit-scrollbar, .cfg-panel::-webkit-scrollbar, .cfg-json::-webkit-scrollbar, .cfg-table-wrap::-webkit-scrollbar, .wf-table-wrap::-webkit-scrollbar, .arch-config-code::-webkit-scrollbar { display: none; }
 .design-card-credit { margin-top: 8px !important; color: var(--forest) !important; font-size: 13px !important; font-style: italic; }
+/* Edit-step panel stays pinned beside the pipeline and scrolls on its own. */
+.cfg-body.has-panel .cfg-panel { position: sticky; top: 0; align-self: start; max-height: 470px; overflow-y: auto; }
+@media (max-width: 760px) { .cfg-body.has-panel .cfg-panel { position: static; max-height: none; overflow: visible; } }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useReducedMotion } from "./hooks";
 import { JsonBlock } from "./jsonHighlight";
 
@@ -106,6 +106,7 @@ export default function ConfigEditorDemo({ portalCount }) {
   const [saved, setSaved] = useState(true);
   const [updatedBy, setUpdatedBy] = useState(() => UNIVERSITIES.map((_, i) => ({ who: "editor@example.com", when: `${2 + i}d ago` })));
 
+  const panelRef = useRef(null);
   const config = configs[uniIndex];
   const step = expanded !== null && selected !== null ? config.sections[expanded]?.steps[selected] : null;
   const json = useMemo(() => JSON.stringify(config, null, 2), [config]);
@@ -121,6 +122,8 @@ export default function ConfigEditorDemo({ portalCount }) {
   }
 
   useEffect(() => { if (reducedMotion) setAutoPlay(false); }, [reducedMotion]);
+  // Show the top of the step editor whenever a different step is picked.
+  useEffect(() => { panelRef.current?.scrollTo({ top: 0 }); }, [expanded, selected]);
   useEffect(() => {
     if (!autoPlay) return undefined;
     const timer = window.setTimeout(() => applyStage((stage + 1) % STAGES.length), 3600);
@@ -253,7 +256,7 @@ export default function ConfigEditorDemo({ portalCount }) {
                 </div>
 
                 {step && (
-                  <aside className="cfg-panel" aria-label="Edit step">
+                  <aside ref={panelRef} className="cfg-panel" aria-label="Edit step">
                     <div className="cfg-panel-head"><div><strong>Edit step</strong><small>{config.sections[expanded].name} → {step.field}</small></div><button type="button" className="cfg-close" onClick={() => { stop(); setSelected(null); setStage(2); }} aria-label="Close step editor">×</button></div>
                     <label><span>Field name</span><input value={step.field} onChange={(e) => updateStep("field", e.target.value)} /></label>
                     <label><span>Action (handler)</span><select value={step.handler} onChange={(e) => updateStep("handler", e.target.value)}>{Object.entries(HANDLERS).map(([key, name]) => <option key={key} value={key}>{name}</option>)}</select></label>
