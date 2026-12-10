@@ -73,7 +73,8 @@ export default function WorkflowDesignCards({ hasVideo = false, portalCount }) {
           </TiltCard>
           <TiltCard>
             <h3>Onboard portals in a workflow editor</h3>
-            <p>I designed the JSON configuration model and the workflow editor used to onboard and edit universities. Each portal is an ordered list of sections and steps, each step an XPath, an action handler and a transform path. Rules such as “section may be unavailable” let one workflow cover several form paths, and changes need no redeploy.</p>
+            <p>I designed the JSON configuration model behind the workflow editor. Each portal is an ordered list of sections and steps, each step an XPath, an action handler and a transform path. Rules such as “section may be unavailable” let one workflow cover several form paths, and changes need no redeploy.</p>
+            <p className="design-card-credit">My manager built the UI for editing and onboarding universities.</p>
             <div className="cfg-mini" aria-hidden="true">
               <div className="cfg-mini-section"><b>Basic Information</b><code>//h5[…='Basic Information']</code></div>
               <div className="cfg-mini-steps"><span>First Name <em>type</em></span><span>Date of Birth <em>datepicker</em></span><span>Country <em>typeahead</em></span><span className="is-manual">Consent <em>manual</em></span></div>

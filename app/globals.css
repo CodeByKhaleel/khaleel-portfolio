@@ -1627,3 +1627,8 @@ img.tool-mark { object-fit: contain; }
   .cfg-panel { border-top: 1px solid var(--line); border-left: 0; }
   .cfg-grid2 { grid-template-columns: 1fr; }
 }
+
+/* Scroll areas inside the workflow demos scroll freely without visible scrollbars. */
+.wf-modal-body, .cfg-body, .cfg-panel, .cfg-json, .cfg-table-wrap, .wf-table-wrap, .arch-config-code { scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior: contain; }
+.wf-modal-body::-webkit-scrollbar, .cfg-body::-webkit-scrollbar, .cfg-panel::-webkit-scrollbar, .cfg-json::-webkit-scrollbar, .cfg-table-wrap::-webkit-scrollbar, .wf-table-wrap::-webkit-scrollbar, .arch-config-code::-webkit-scrollbar { display: none; }
+.design-card-credit { margin-top: 8px !important; color: var(--forest) !important; font-size: 13px !important; font-style: italic; }
