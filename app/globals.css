@@ -1656,12 +1656,6 @@ img.tool-mark { object-fit: contain; }
 .etl-monitor .is-fail { border-color: rgb(200 60 40 / 35%); } .etl-monitor .is-fail b { color: #c0432b; }
 .etl-monitor .is-alert b { color: var(--dark-text, #a35f0c); }
 .etl-monitor .is-fix b { color: #6880ad; }
-.etl-loop { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
-.etl-loop li { padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-size: 11px; }
-.etl-loop li + li::before { margin-right: 6px; color: var(--teal); content: "→"; }
-.etl-loop .is-fail { border-color: rgb(200 60 40 / 35%); }
-.etl-loop .is-alert { border-color: rgb(200 120 19 / 40%); }
-.etl-loop .is-ok { border-color: var(--teal); }
 .etl-code { max-height: 60vh; }
 .etl-code-comment { color: var(--muted); font-style: italic; }
 @media (max-width: 900px) {
@@ -1670,8 +1664,29 @@ img.tool-mark { object-fit: contain; }
 }
 @media (max-width: 600px) { .etl-sources { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .etl-raw li { transition: none; } .etl-log p, .etl-monitor li { animation: none; } }
-.etl-loop { gap: 6px 22px; }
-.etl-loop li { position: relative; }
-.etl-loop li + li::before { position: absolute; top: 50%; left: -17px; margin: 0; transform: translateY(-50%); }
 /* A trigger that regains focus after a pointer-opened dialog closes shows no ring until Tab is used. */
 [data-quiet-focus]:focus, [data-quiet-focus]:focus-visible { outline: none; box-shadow: none; }
+
+/* Maintenance loop in the "Keeping it working" card: four equal steps with icons. */
+.etl-loop { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 16px 0 0; padding: 0; list-style: none; }
+.etl-loop-step { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-height: 76px; padding: 10px 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); text-align: center; }
+.etl-loop-step + .etl-loop-step::before { position: absolute; top: 50%; left: -15px; color: var(--teal); content: "→"; font-size: 13px; line-height: 1; transform: translateY(-50%); }
+.etl-loop-icon { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 10px; }
+.etl-loop-icon svg, .etl-loop-icon img { width: 20px; height: 20px; }
+.etl-loop-label { color: var(--ink); font-size: 12px; font-weight: 600; line-height: 1.2; }
+.etl-loop-step--fail { border-color: rgb(192 67 43 / 30%); }
+.etl-loop-step--fail .etl-loop-icon { color: #c0432b; background: rgb(192 67 43 / 10%); }
+.etl-loop-step--alert { border-color: rgb(200 120 19 / 30%); }
+.etl-loop-step--alert .etl-loop-icon { background: rgb(200 120 19 / 10%); }
+.etl-loop-step--fix { border-color: rgb(104 128 173 / 35%); }
+.etl-loop-step--fix .etl-loop-icon { color: #4a5f8a; background: rgb(104 128 173 / 12%); }
+.etl-loop-step--ok { border-color: rgb(16 163 127 / 45%); }
+.etl-loop-step--ok .etl-loop-icon { color: var(--teal); background: rgb(16 163 127 / 12%); }
+[data-theme="dark"] .etl-loop-step--fail .etl-loop-icon { color: #ff8a73; }
+[data-theme="dark"] .etl-loop-step--fix .etl-loop-icon { color: #a9bce6; }
+@media (max-width: 520px) {
+  .etl-loop { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .etl-loop-step:nth-child(3)::before { display: none; }
+}
+.detail-card .etl-loop-step + .etl-loop-step { margin-top: 0; }
+.etl-loop-step + .etl-loop-step::before { font-size: 15px; font-weight: 700; }

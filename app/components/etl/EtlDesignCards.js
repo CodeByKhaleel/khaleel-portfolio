@@ -60,6 +60,33 @@ function commentStart(line) {
   return -1;
 }
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" };
+
+// Maintenance loop: failure → alert → fix → success.
+const LOOP = [
+  {
+    label: "Run failed",
+    tone: "fail",
+    icon: <svg viewBox="0 0 24 24" {...stroke}><path d="M8 7.5V6a4 4 0 018 0v1.5" /><rect x="6.5" y="7.5" width="11" height="12" rx="5.5" /><path d="M12 11v8.5M3 12h3.5M17.5 12H21M4 6.5l3 2M20 6.5l-3 2M4 18.5l3-2M20 18.5l-3-2" /></svg>,
+  },
+  {
+    label: "Slack alert",
+    tone: "alert",
+    icon: <img src={`${BASE_PATH}/tool-icons/slack.svg`} alt="" width="20" height="20" />,
+  },
+  {
+    label: "Script fixed",
+    tone: "fix",
+    icon: <svg viewBox="0 0 24 24" {...stroke}><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.6 15a1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z" /></svg>,
+  },
+  {
+    label: "Run succeeds",
+    tone: "ok",
+    icon: <svg viewBox="0 0 24 24" {...stroke} strokeWidth={2.4}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>,
+  },
+];
+
 function highlightTs(line) {
   const comment = commentStart(line);
   if (comment === 0 || (comment > 0 && line.slice(0, comment).trim() === "")) return <span className="etl-code-comment">{line}</span>;
@@ -91,7 +118,12 @@ export default function EtlDesignCards() {
             <h3>Keeping it working</h3>
             <p>Scheduled runs reported failures to Slack. I investigated, fixed the script for the changed site, and re-ran it.</p>
             <ol className="etl-loop" aria-label="Maintenance loop">
-              <li className="is-fail">Run failed</li><li className="is-alert">Slack alert</li><li>Script fixed</li><li className="is-ok">Run succeeds</li>
+              {LOOP.map((step) => (
+                <li key={step.label} className={`etl-loop-step etl-loop-step--${step.tone}`}>
+                  <span className="etl-loop-icon" aria-hidden="true">{step.icon}</span>
+                  <span className="etl-loop-label">{step.label}</span>
+                </li>
+              ))}
             </ol>
           </TiltCard>
           <TiltCard>
