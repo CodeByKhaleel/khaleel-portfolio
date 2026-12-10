@@ -1,29 +1,33 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useReducedMotion } from "./workflow/hooks";
 
+// Fictional sample record. `raw` is how the value sits in MongoDB, `value` is what
+// the portal expects after transformation, `label` is the portal's field.
 const variants = {
   A: {
     name: "Portal A",
     fields: [
-      { label: "Given name", value: "Anika", key: "first_name" },
-      { label: "Family name", value: "Sharma", key: "last_name" },
-      { label: "Date of birth", value: "23/04/1998", key: "dob" },
-      { label: "Country", value: "India", key: "country" },
+      { key: "first_name", raw: "anika", label: "Given name", value: "Anika" },
+      { key: "last_name", raw: "SHARMA", label: "Family name", value: "Sharma" },
+      { key: "dob", raw: "1998-04-23", label: "Date of birth", value: "23/04/1998" },
+      { key: "country", raw: "IN", label: "Country", value: "India" },
     ],
   },
   B: {
     name: "Portal B",
     fields: [
-      { label: "First name", value: "Anika", key: "first_name" },
-      { label: "Last name", value: "Sharma", key: "last_name" },
-      { label: "Birth date", value: "1998-04-23", key: "dob_iso" },
-      { label: "Email address", value: "anika.sharma@example.com", key: "email" },
+      { key: "first_name", raw: "anika", label: "First name", value: "Anika" },
+      { key: "last_name", raw: "SHARMA", label: "Last name", value: "Sharma" },
+      { key: "dob", raw: "1998-04-23", label: "Birth date", value: "04/23/1998" },
+      { key: "country", raw: "IN", label: "Nationality", value: "IND" },
     ],
   },
 };
 
-export default function WorkflowHero() {
+export default function WorkflowHero({ portalCount }) {
+  const reducedMotion = useReducedMotion();
   const [portal, setPortal] = useState("A");
   const [activeField, setActiveField] = useState(0);
   const [values, setValues] = useState(() => variants.A.fields.map(() => ""));
@@ -32,6 +36,11 @@ export default function WorkflowHero() {
 
   useEffect(() => {
     if (activeField >= fields.length || submitted) return undefined;
+    if (reducedMotion) {
+      setValues(fields.map((item) => item.value));
+      setActiveField(fields.length);
+      return undefined;
+    }
     const field = fields[activeField];
     let character = 0;
     let nextTimer;
@@ -47,7 +56,7 @@ export default function WorkflowHero() {
       window.clearInterval(typeTimer);
       window.clearTimeout(nextTimer);
     };
-  }, [activeField, fields, submitted]);
+  }, [activeField, fields, submitted, reducedMotion]);
 
   useEffect(() => {
     if (activeField !== fields.length || submitted) return undefined;
@@ -56,14 +65,14 @@ export default function WorkflowHero() {
   }, [activeField, fields.length, submitted]);
 
   useEffect(() => {
-    if (!submitted) return undefined;
+    if (!submitted || reducedMotion) return undefined;
     const replayTimer = window.setTimeout(() => {
       setValues(fields.map(() => ""));
       setActiveField(0);
       setSubmitted(false);
     }, 2200);
     return () => window.clearTimeout(replayTimer);
-  }, [fields, submitted]);
+  }, [fields, submitted, reducedMotion]);
 
   function choosePortal(nextPortal) {
     setPortal(nextPortal);
@@ -78,10 +87,10 @@ export default function WorkflowHero() {
         <nav className="breadcrumb" aria-label="Breadcrumb"><a data-route="/projects/" href="/projects/">Projects</a><span aria-hidden="true">/</span><span>Professional work</span></nav>
         <div className="workflow-hero-grid">
           <div className="workflow-hero-copy">
-            <p className="eyebrow">Workflow design · Data preparation · Automation</p>
+            <p className="eyebrow">Data transformation · Browser automation · Human-in-the-loop</p>
             <h1>Turning Repetitive Submissions into Repeatable Workflows</h1>
-            <p className="lead">A configurable approach to repeated portal submissions: prepare data once, map each portal’s fields, and automate the form fill.</p>
-            <div className="meta-strip"><span className="meta-chip"><strong>My role</strong> Config model and workflow logic</span><span className="meta-chip"><strong>Scale</strong> 125 universities (up from 70+)</span><span className="meta-chip"><strong>Team</strong> Cross-functional</span></div>
+            <p className="lead">Student records are pulled from CRM data in MongoDB, transformed into each portal’s required format, and filled into university portals through a Chrome extension. A person steps in only for verification like OTP or CAPTCHA.</p>
+            <div className="meta-strip"><span className="meta-chip"><strong>My role</strong> Data pipelines, config model, Playwright automation</span><span className="meta-chip"><strong>Scale</strong> {portalCount} universities</span><span className="meta-chip"><strong>Team</strong> Cross-functional</span></div>
           </div>
 
           <div className="portal-demo" aria-label="Interactive sample of configuration filling a portal form">
@@ -91,9 +100,15 @@ export default function WorkflowHero() {
             </div>
             <div className="portal-demo-body">
               <div className="portal-config-card">
-                <div className="portal-card-label">FIELD MAPPING</div>
-                {fields.map((field, index) => <div className={`portal-map-row${index <= activeField ? " portal-map-row--active" : ""}`} key={field.key}><span>{field.key}</span><b>{field.label}</b></div>)}
-                <div className="portal-config-foot"><i /> shared workflow · portal config</div>
+                <div className="portal-card-label">MONGODB → TRANSFORM → FIELD</div>
+                {fields.map((field, index) => (
+                  <div className={`portal-map-row${index <= activeField ? " portal-map-row--active" : ""}`} key={field.key}>
+                    <span>{field.key}: {field.raw}</span>
+                    <em><i aria-hidden="true">→</i> {field.value}</em>
+                    <b><i aria-hidden="true">→</i> {field.label}</b>
+                  </div>
+                ))}
+                <div className="portal-config-foot"><i /> same record · portal config</div>
               </div>
               <div className="portal-form-card">
                 <div className="portal-card-label">APPLICATION FORM <span>{String(Math.min(activeField + 1, fields.length)).padStart(2, "0")} / {fields.length}</span></div>
@@ -101,7 +116,7 @@ export default function WorkflowHero() {
                 <button type="button" className={`portal-submit${submitted ? " portal-submit--done" : activeField >= fields.length ? " portal-submit--pending" : ""}`} disabled={!submitted} onClick={() => {}}>{submitted ? "✓ Submitted" : activeField >= fields.length ? "Submitting…" : "Submit application"}</button>
               </div>
             </div>
-            <p className="portal-demo-caption">Switch portals to see the same workflow adapt to different field names and formats.</p>
+            <p className="portal-demo-caption">Fictional sample. Switch portals: the same MongoDB record is transformed into each portal’s field names and formats.</p>
           </div>
         </div>
       </div>

@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useReducedMotion } from "./workflow/hooks";
+
+const beats = ["Extract from MongoDB", "Transform to portal format", "Fill via extension", "Human checkpoint when needed"];
 
 const stages = [
   { label: "SELECT", note: "Choose a CRM record" },
@@ -35,12 +38,19 @@ const configLines = [
 ];
 
 function SequentialFields({ fields, checks = false }) {
+  const reducedMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
   const [typedValues, setTypedValues] = useState(() => fields.map(() => ""));
   const [completed, setCompleted] = useState(() => fields.map(() => false));
 
   useEffect(() => {
     if (activeIndex >= fields.length) return undefined;
+    if (reducedMotion) {
+      setTypedValues(fields.map(([, value]) => value));
+      setCompleted(fields.map(() => true));
+      setActiveIndex(fields.length);
+      return undefined;
+    }
     const [, timerValue] = fields[activeIndex];
     let character = 0;
     let advanceTimer;
@@ -57,7 +67,7 @@ function SequentialFields({ fields, checks = false }) {
       window.clearInterval(typingTimer);
       window.clearTimeout(advanceTimer);
     };
-  }, [activeIndex, fields]);
+  }, [activeIndex, fields, reducedMotion]);
 
   return fields.map(([label, value], index) => (
     <div className={`workflow-field${checks && completed[index] ? " workflow-field--success" : ""}`} key={label}>
@@ -72,11 +82,17 @@ function SequentialFields({ fields, checks = false }) {
 }
 
 function SequentialConfig() {
+  const reducedMotion = useReducedMotion();
   const [activeLine, setActiveLine] = useState(0);
   const [typedLines, setTypedLines] = useState(() => configLines.map(() => ""));
 
   useEffect(() => {
     if (activeLine >= configLines.length) return undefined;
+    if (reducedMotion) {
+      setTypedLines(configLines);
+      setActiveLine(configLines.length);
+      return undefined;
+    }
     const line = configLines[activeLine];
     let character = 0;
     let nextLineTimer;
@@ -92,7 +108,7 @@ function SequentialConfig() {
       window.clearInterval(typingTimer);
       window.clearTimeout(nextLineTimer);
     };
-  }, [activeLine]);
+  }, [activeLine, reducedMotion]);
 
   return (
     <pre className="workflow-config-code" aria-label="Portal configuration being typed">
@@ -120,9 +136,12 @@ function renderConfigLine(line) {
   return line;
 }
 
-export default function WorkflowBoard() {
+export default function WorkflowBoard({ portalCount }) {
+  const reducedMotion = useReducedMotion();
   const [activeStage, setActiveStage] = useState(0);
   const [autoPlay, setAutoPlay] = useState(true);
+
+  useEffect(() => { if (reducedMotion) setAutoPlay(false); }, [reducedMotion]);
 
   useEffect(() => {
     if (!autoPlay) return undefined;
@@ -142,10 +161,14 @@ export default function WorkflowBoard() {
             <div>
               <p className="eyebrow">One record → any portal</p>
               <h2 className="section-title">Make variation manageable.</h2>
-              <p>Watch one record move from raw CRM data to a portal-ready run, with rules and human checkpoints visible along the way.</p>
+              <p>Watch one record move from CRM data in MongoDB to a portal-ready run, with rules and human checkpoints visible along the way.</p>
             </div>
-            <div className="workflow-board-meta"><span>SAMPLE RUN</span><span>JSON CONFIG</span><span>70+ PORTALS</span></div>
+            <div className="workflow-board-meta"><span>SAMPLE RUN</span><span>JSON CONFIG</span><span>{portalCount} PORTALS</span></div>
           </div>
+
+          <ol className="workflow-beats" aria-label="How a run moves">
+            {beats.map((beat, index) => <li key={beat}><span>{String(index + 1).padStart(2, "0")}</span>{beat}</li>)}
+          </ol>
 
           <div className="workflow-tabs" role="tablist" aria-label="Workflow stages">
             {stages.map((stage, index) => (
@@ -171,13 +194,13 @@ export default function WorkflowBoard() {
             {activeStage === 0 && (
               <div className="workflow-stage-layout">
                 <article className="workflow-panel workflow-panel--source workflow-live-panel">
-                  <div className="workflow-panel-label">CRM RECORD · SELECTED</div>
+                  <div className="workflow-panel-label">MONGODB · CRM RECORD</div>
                   <div className="workflow-form">
                     <SequentialFields fields={rawFields} checks />
                   </div>
                 </article>
                 <div className="workflow-stage-arrow">→</div>
-                <aside className="workflow-side-note"><span className="workflow-note-index">01</span><strong>Choose once</strong><p>The operator selects the CRM record and target portal. The same record can then travel through each configured path.</p></aside>
+                <aside className="workflow-side-note"><span className="workflow-note-index">01</span><strong>Choose once</strong><p>The operator selects the student record, read from CRM data in MongoDB, and the target portal. The same record can then travel through each configured path.</p></aside>
               </div>
             )}
 

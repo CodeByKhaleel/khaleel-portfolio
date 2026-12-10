@@ -1,4 +1,5 @@
 import pageContent from "../content.json";
+import { fillStats } from "../stats";
 
 function withBasePath(markup) {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -8,9 +9,10 @@ function withBasePath(markup) {
   return cleanMarkup.replace(/(href|src)="\/(?!\/)/g, `$1="${basePath}/`);
 }
 
-export default function LegacyPage({ pageKey, interactiveSlot, interactiveHero, dataCollectionFlow, entryMonitoringFlow, homeDemo, homeApproach, homeProjects, homeRecommendations, partnerDemo }) {
+export default function LegacyPage({ pageKey, interactiveSlot, interactiveHero, dataCollectionFlow, entryMonitoringFlow, homeDemo, homeApproach, homeProjects, homeRecommendations, partnerDemo, extraSlots = {} }) {
   let markup = pageContent[pageKey];
-  if (!markup) return null;
+  if (typeof markup !== "string") return null;
+  markup = fillStats(markup);
 
   if (pageKey === "partnerPriorityDashboard") markup = markup.replace('</div></section>', '</div></section><!--PARTNER_DEMO-->');
 
@@ -36,8 +38,9 @@ export default function LegacyPage({ pageKey, interactiveSlot, interactiveHero, 
     HOME_PROJECTS: homeProjects,
     HOME_RECOMMENDATIONS: homeRecommendations,
     PARTNER_DEMO: partnerDemo,
+    ...extraSlots,
   };
-  const parts = updatedMarkup.split(/<!--(WORKFLOW_BOARD|WORKFLOW_HERO|DATA_COLLECTION_FLOW|ENTRY_MONITORING_FLOW|HOME_DEMO|HOME_APPROACH|HOME_PROJECTS|HOME_RECOMMENDATIONS|PARTNER_DEMO)-->/);
+  const parts = updatedMarkup.split(new RegExp(`<!--(${Object.keys(slots).join("|")})-->`));
   if (parts.length > 1) {
     return (
       <main id="main">

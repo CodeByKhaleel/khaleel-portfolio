@@ -20,11 +20,12 @@ const GLYPHS = {
   bot: <path d="M12 3v3M6 8h12a2 2 0 012 2v7a2 2 0 01-2 2H6a2 2 0 01-2-2v-7a2 2 0 012-2zM9 13v1M15 13v1M9 17h6" />,
   check: <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.500-7-10V6l7-3zM8.500 12l2.500 2.500L15.500 10" />,
   import: <path d="M12 3v12M7 10l5 5 5-5M4 20h16" />,
+  chart: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
 };
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
-function ToolMark({ tool }) {
+export function ToolMark({ tool }) {
   if (tool.img) return <img className="tool-mark tool-mark--img" src={`${BASE_PATH}/tool-icons/${tool.img}.svg`} alt="" width="24" height="24" loading="lazy" />;
   if (tool.icon && TOOL_ICONS[tool.icon].markup) return <svg className="tool-mark" viewBox="0 0 24 24" fill="currentColor" fillRule="evenodd" aria-hidden="true" dangerouslySetInnerHTML={{ __html: TOOL_ICONS[tool.icon].markup }} />;
   if (tool.icon) {
@@ -188,13 +189,14 @@ export function PipelineConsole() {
 }
 
 const CARDS = [
-  { tag: "Professional work", title: "Repeatable Portal Workflows", badge: "94.6% success rate", text: "A configuration-driven workflow that now covers 125 universities (up from 70+) without a new bot per site.", stack: [{ name: "Python", icon: "python" }, { name: "TypeScript", icon: "typescript" }, { name: "Playwright", icon: "playwright" }, { name: "JSON config", glyph: "json" }, { name: "MongoDB", icon: "mongodb" }], href: "/projects/repeatable-workflows/", wide: true, stats: [["125", "universities"], ["4,907", "applications"], ["343h 11m", "runtime"]] },
+  { tag: "Professional work", title: "Repeatable Portal Workflows", badge: "94.6% success rate", text: "A configuration-driven workflow that now covers {{portalCount}} universities without a new bot per site.", stack: [{ name: "Python", icon: "python" }, { name: "TypeScript", icon: "typescript" }, { name: "Playwright", icon: "playwright" }, { name: "JSON config", glyph: "json" }, { name: "MongoDB", icon: "mongodb" }], href: "/projects/repeatable-workflows/", wide: true, stats: [["{{portalCount}}", "universities"], ["4,907", "applications"], ["343h 11m", "runtime"]] },
   { tag: "Data collection", title: "University Course & Intake Data", badge: "37 scripts created", text: "Source-specific scripts feeding shared normalizers, with quality control before CRM import.", stack: [{ name: "TypeScript", icon: "typescript" }, { name: "Playwright", icon: "playwright" }, { name: "Scrapy", icon: "scrapy" }, { name: "MongoDB", icon: "mongodb" }], href: "/projects/university-data-collection/", stats: [["37", "scripts"], ["72", "universities"]] },
   { tag: "Hackathon prototype", title: "Partner Priority Dashboard", badge: "Internal challenge winner", text: "A solo dashboard that turned raw MongoDB partner records into filters, charts and a searchable table.", stack: [{ name: "Node.js", icon: "nodedotjs" }, { name: "MongoDB", icon: "mongodb" }, { name: "Codex", icon: "openai" }], href: "/projects/partner-priority-dashboard/", stats: [["Solo", "build"], ["1st", "of 3"]] },
   { tag: "Professional contribution", title: "Entry Requirement Monitoring", badge: "Scheduled checkpoints", text: "A Jira-driven bot that compares university updates with existing records and routes the next action.", stack: [{ name: "Python", icon: "python" }, { name: "Jira", icon: "jira" }, { name: "Scheduled bots", glyph: "bot" }, { name: "MongoDB", icon: "mongodb" }], href: "/projects/entry-requirement-monitoring/", stats: [["Jira", "ticket checkpoint"], ["Daily", "checks"]] },
 ];
 
-export function ProjectShowcase() {
+export function ProjectShowcase({ portalCount }) {
+  const fill = (value) => value.replaceAll("{{portalCount}}", String(portalCount));
   return (
     <section className="section section--compact" id="work">
       <div className="container">
@@ -208,8 +210,8 @@ export function ProjectShowcase() {
             <Link key={c.title} href={c.href} className={`showcase-card${c.wide ? " showcase-card--wide" : ""}`}>
               <div className="showcase-top"><span className="mono-label">{c.tag}</span><span className="showcase-badge">{c.badge}</span></div>
               <h3>{c.title}</h3>
-              <p>{c.text}</p>
-              <dl className="showcase-stats">{c.stats.map(([v, l]) => <div key={l}><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
+              <p>{fill(c.text)}</p>
+              <dl className="showcase-stats">{c.stats.map(([v, l]) => <div key={l}><dt>{l}</dt><dd>{fill(v)}</dd></div>)}</dl>
               <div className="showcase-foot"><div className="showcase-tech"><span className="showcase-tech-label">Tech stack used</span><span className="showcase-tech-icons">{c.stack.map((tool) => <span key={tool.name} className="showcase-tech-icon" title={tool.name}><ToolMark tool={tool} /><span className="sr-only">{tool.name}</span></span>)}</span></div><span className="showcase-arrow" aria-hidden="true">→</span></div>
             </Link>
           ))}
