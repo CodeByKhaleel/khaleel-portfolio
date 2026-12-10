@@ -9,10 +9,12 @@ function withBasePath(markup) {
   return cleanMarkup.replace(/(href|src)="\/(?!\/)/g, `$1="${basePath}/`);
 }
 
-export default function LegacyPage({ pageKey, interactiveSlot, interactiveHero, dataCollectionFlow, entryMonitoringFlow, homeDemo, homeApproach, homeProjects, homeRecommendations, extraSlots = {} }) {
+export default function LegacyPage({ pageKey, interactiveSlot, interactiveHero, dataCollectionFlow, entryMonitoringFlow, homeDemo, homeApproach, homeProjects, homeRecommendations, extraSlots = {}, tokens = {} }) {
   let markup = pageContent[pageKey];
   if (typeof markup !== "string") return null;
   markup = fillStats(markup);
+  // Page-specific values computed at build time, e.g. {{lakehouseSummary}}.
+  markup = markup.replace(/\{\{(\w+)\}\}/g, (token, key) => (key in tokens ? String(tokens[key]).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]) : token));
 
   if (pageKey === "home") {
     markup = markup.replace('<section class="section section--compact section-anchor"', '<!--HOME_DEMO--><section class="section section--compact section-anchor"');

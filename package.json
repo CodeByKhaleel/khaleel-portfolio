@@ -6,9 +6,11 @@
     "node": ">=20.9.0"
   },
   "scripts": {
+    "predev": "node scripts/fetch-lakehouse.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/fetch-lakehouse.mjs",
     "build": "next build",
-    "build:pages": "node scripts/build-pages.mjs"
+    "build:pages": "node scripts/fetch-lakehouse.mjs && node scripts/build-pages.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

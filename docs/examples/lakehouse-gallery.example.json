@@ -1,0 +1,12 @@
+[
+  {
+    "file": "unity-catalog-schemas.png",
+    "caption": "Unity Catalog: the bronze, silver and gold schemas in education_lakehouse",
+    "alt": "Catalog explorer showing three schemas"
+  },
+  {
+    "file": "bronze-delta-tables.png",
+    "caption": "Bronze Delta tables written from the four sample CSV files",
+    "alt": "List of four Bronze Delta tables"
+  }
+]

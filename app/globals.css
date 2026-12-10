@@ -1828,3 +1828,118 @@ img.tool-mark { object-fit: contain; }
   .pd-preview .pd-bar i, .pd-spark path, .pd-trend-line, .pd-fade, .pd-breakdown { animation: none; }
   .pd-bar i, .pd-pipeline li, .pd-summary li, .pd-cache li, .pd-cache-result, .pd-chart-row { transition: none; }
 }
+
+/* Project: Education Analytics Lakehouse (status-driven, learning project) */
+.lh-badge { display: inline-flex; flex: none; align-items: center; gap: 5px; padding: 3px 9px; border: 1px solid transparent; border-radius: 999px; font: 600 10px "IBM Plex Mono", monospace; letter-spacing: .04em; white-space: nowrap; }
+.lh-badge--implemented { border-color: rgb(16 163 127 / 40%); color: var(--forest); background: rgb(16 163 127 / 14%); }
+.lh-badge--tested { border-color: rgb(16 163 127 / 60%); color: #fff; background: var(--forest-2); }
+[data-theme="dark"] .lh-badge--tested { color: #06150b; }
+.lh-badge--in_progress { border-color: rgb(200 120 19 / 40%); color: #94560b; background: rgb(200 120 19 / 12%); }
+[data-theme="dark"] .lh-badge--in_progress { color: #f0b46a; }
+.lh-badge--planned { border-color: var(--line); border-style: dashed; color: var(--muted); background: transparent; }
+.lh-badge--not_implemented { border-color: rgb(192 67 43 / 30%); color: #a33a25; background: rgb(192 67 43 / 7%); }
+[data-theme="dark"] .lh-badge--not_implemented { color: #ff8a73; }
+.lh-title { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.lh-title .tag { padding: 6px 12px; font-size: 12px; font-weight: 600; letter-spacing: .04em; line-height: 1; }
+.lh-hero-sub { margin-top: 10px; color: var(--forest); font: 600 15px "IBM Plex Mono", monospace; }
+.lh-hero-status { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.lh-hero-status > span { display: inline-flex; align-items: center; gap: 8px; padding: 6px 8px 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 13px; }
+.page-hero .button-row { margin-top: 20px; }
+.lh-updated { display: inline-flex; align-items: center; gap: 7px; align-self: end; color: var(--muted); font: 500 12px "IBM Plex Mono", monospace; }
+.lh-updated span { color: var(--teal); }
+.lh-tracker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 22px 0 0; padding: 0; list-style: none; }
+.lh-step { position: relative; display: flex; flex-direction: column; padding: 18px; border: 1px solid var(--line); border-top: 4px solid var(--line); border-radius: 16px; background: var(--surface); }
+.lh-step + .lh-step::before { position: absolute; top: 30px; left: -14px; color: var(--teal); content: "→"; font-weight: 700; }
+.lh-step--implemented, .lh-step--tested { border-top-color: var(--teal); }
+.lh-step--in_progress { border-top-color: #c27a1a; }
+.lh-step--planned, .lh-step--not_implemented { border-top-style: dashed; }
+.lh-step-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+.lh-step-index { color: var(--teal); font: 600 12px "IBM Plex Mono", monospace; }
+.lh-step-head h3 { color: var(--ink); font-size: 19px; }
+.lh-step-head code, .lh-node code { color: var(--muted); font: 500 10px "IBM Plex Mono", monospace; overflow-wrap: anywhere; }
+.lh-step-role { margin-top: 10px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.lh-items { display: grid; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+.lh-items li { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 9px; background: var(--canvas); color: var(--ink); font-size: 12.5px; line-height: 1.45; }
+.lh-items li > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.lh-activity { margin-top: 18px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.lh-activity-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lh-activity-head h3 { color: var(--ink); font-size: 17px; }
+.lh-activity ol { display: grid; gap: 0; margin: 12px 0 0; padding: 0; list-style: none; }
+.lh-activity li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.lh-activity time { color: var(--muted); font: 500 11px "IBM Plex Mono", monospace; padding-top: 2px; }
+.lh-activity li a { color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.lh-activity li a:hover { color: var(--forest); text-decoration: underline; }
+.lh-note { margin-top: 10px; color: var(--muted); font: 500 11px "IBM Plex Mono", monospace; }
+.lh-diagram { padding: 20px; border: 1px solid var(--dark-border, #cfdfd6); border-radius: 18px; background: var(--dark-surface, #eef5f1); }
+.lh-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin: 0; padding: 0; list-style: none; }
+.lh-node { position: relative; display: grid; align-content: start; gap: 6px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.lh-node + .lh-node::before { position: absolute; top: 50%; left: -17px; color: var(--teal); content: "→"; font-weight: 700; transform: translateY(-50%); }
+.lh-node-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+.lh-node-top strong { color: var(--ink); font-size: 16px; }
+.lh-node p { color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+.lh-node--bronze { box-shadow: inset 0 4px 0 #b08d57; }
+.lh-node--silver { box-shadow: inset 0 4px 0 #9aa5b1; }
+.lh-node--gold { box-shadow: inset 0 4px 0 #d4a72c; }
+.lh-node--planned, .lh-node--not_implemented { border-style: dashed; opacity: .62; }
+.lh-node--in_progress { border-color: rgb(200 120 19 / 45%); }
+.lh-diagram-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.lh-diagram-foot p { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--muted); font-size: 12.5px; }
+.lh-diagram-foot code { color: var(--forest); font: 500 11px "IBM Plex Mono", monospace; }
+.lh-walk { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 18px; }
+.lh-walk-steps { display: grid; align-content: start; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.lh-walk-steps button { display: flex; gap: 8px; width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: var(--surface); font: inherit; font-size: 12.5px; text-align: left; cursor: pointer; }
+.lh-walk-steps button span { color: var(--teal); font: 600 11px "IBM Plex Mono", monospace; }
+.lh-walk-steps button.is-active { border-color: var(--teal); background: rgb(16 163 127 / 10%); font-weight: 700; }
+.lh-walk-body { min-width: 0; }
+.lh-walk-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.lh-walk-layer { color: var(--teal); font: 600 10px "IBM Plex Mono", monospace; letter-spacing: .08em; }
+.lh-walk-head h3 { margin-top: 2px; color: var(--ink); font-size: 18px; }
+.lh-walk-text { margin-top: 8px; color: var(--ink); font-size: 13.5px; line-height: 1.55; }
+.lh-walk-planned { margin-top: 8px; padding: 7px 10px; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); font-size: 12px; }
+.lh-walk-table { min-width: 560px; }
+.lh-walk-table td { color: var(--ink); }
+.lh-walk-table td.is-changed { color: var(--forest); background: rgb(16 163 127 / 10%); font-weight: 700; }
+.lh-walk-table tr.is-dupe td { background: rgb(200 120 19 / 10%); }
+.lh-walk-table tr.is-reject td { background: rgb(192 67 43 / 9%); text-decoration: line-through; text-decoration-color: rgb(192 67 43 / 60%); }
+.lh-walk-flag { margin-top: 8px; color: #94560b; font-size: 12px; }
+[data-theme="dark"] .lh-walk-flag { color: #f0b46a; }
+.lh-walk-rejected { margin-top: 10px; padding: 10px 12px; border: 1px solid rgb(192 67 43 / 30%); border-radius: 10px; background: rgb(192 67 43 / 6%); }
+.lh-walk-rejected p { margin-top: 4px; color: var(--ink); font-size: 13px; }
+.lh-walk-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; }
+.lh-walk-nav .button { min-height: 0; padding: 8px 14px; font-size: 13px; }
+.lh-walk-nav .button:disabled { opacity: .45; cursor: default; }
+.lh-questions { padding: clamp(20px, 3vw, 30px); }
+.lh-questions-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.lh-questions ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.detail-card.lh-questions li + li { margin-top: 0; }
+.lh-questions li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 10px; color: var(--ink); font-size: 13.5px; }
+.lh-docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 18px 0 0; padding: 0; list-style: none; }
+.lh-docs a { display: grid; gap: 4px; height: 100%; padding: 14px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); background: var(--surface); text-decoration: none; transition: border-color .2s; }
+.lh-docs a:hover { border-color: var(--teal); }
+.lh-docs small { color: var(--muted); font-size: 12.5px; }
+.lh-docs code { color: var(--forest); font: 500 10.5px "IBM Plex Mono", monospace; }
+.lh-buildlog { margin-top: 16px; }
+.lh-buildlog ol { display: grid; gap: 12px; margin: 12px 0; padding: 0; list-style: none; }
+.lh-buildlog time { color: var(--muted); font: 500 11px "IBM Plex Mono", monospace; }
+.lh-buildlog strong { display: block; color: var(--ink); }
+.lh-gallery { margin-top: 18px; }
+.lh-gallery h3 { color: var(--ink); font-size: 17px; }
+.lh-gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 12px; }
+.lh-gallery figure { margin: 0; }
+.lh-gallery img { width: 100%; border: 1px solid var(--line); border-radius: 12px; }
+.lh-gallery figcaption { margin-top: 6px; color: var(--muted); font-size: 12.5px; }
+@media (max-width: 960px) {
+  .lh-tracker { grid-template-columns: minmax(0, 1fr); }
+  .lh-step + .lh-step::before { top: -15px; left: 24px; content: "↓"; }
+  .lh-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lh-node:nth-child(3)::before { display: none; }
+}
+@media (max-width: 640px) {
+  .lh-flow, .lh-questions ul { grid-template-columns: minmax(0, 1fr); }
+  .lh-node + .lh-node::before { top: -17px; left: 22px; content: "↓"; transform: none; }
+  .lh-node:nth-child(3)::before { display: block; }
+  .lh-walk { grid-template-columns: minmax(0, 1fr); }
+  .lh-walk-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lh-activity li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .lh-items li { flex-direction: column; gap: 6px; }
+}

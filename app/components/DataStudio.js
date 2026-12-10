@@ -23,6 +23,9 @@ const GLYPHS = {
   chart: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
   clock: <path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2" />,
   sheet: <path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6" />,
+  delta: <path d="M12 4L3.5 19h17L12 4zM12 10l-3.2 5.5h6.4L12 10z" />,
+  catalog: <path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />,
+  sql: <path d="M4 5h16v14H4zM4 10h16M9 10v9M8 7.5h.01" />,
 };
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";

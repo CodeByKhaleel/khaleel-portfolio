@@ -1,0 +1,130 @@
+{
+  "updated": "2026-12-10",
+  "layers": {
+    "bronze": "implemented",
+    "silver": "in_progress",
+    "gold": "planned"
+  },
+  "items": [
+    {
+      "layer": "bronze",
+      "id": "csv-ingestion",
+      "label": "Spark DataFrame reads of the four CSV files",
+      "status": "implemented"
+    },
+    {
+      "layer": "bronze",
+      "id": "delta-write",
+      "label": "Written to Delta tables in education_lakehouse.bronze",
+      "status": "implemented"
+    },
+    {
+      "layer": "bronze",
+      "id": "ingestion-metadata",
+      "label": "Ingestion metadata columns: ingestion_timestamp, source_file, ingestion_date",
+      "status": "planned"
+    },
+    {
+      "layer": "bronze",
+      "id": "schema-policies",
+      "label": "Documented schema enforcement and schema evolution policies",
+      "status": "planned"
+    },
+    {
+      "layer": "silver",
+      "id": "profiling",
+      "label": "Data profiling: record counts, nulls, distinct values, duplicate identification",
+      "status": "in_progress"
+    },
+    {
+      "layer": "silver",
+      "id": "duplicate-detection",
+      "label": "Duplicate detection",
+      "status": "in_progress"
+    },
+    {
+      "layer": "silver",
+      "id": "rejection-analysis",
+      "label": "Rejection-reason analysis",
+      "status": "in_progress"
+    },
+    {
+      "layer": "silver",
+      "id": "type-corrections",
+      "label": "Data type corrections",
+      "status": "planned"
+    },
+    {
+      "layer": "silver",
+      "id": "null-handling",
+      "label": "Null handling and mandatory-field rules",
+      "status": "planned"
+    },
+    {
+      "layer": "silver",
+      "id": "dedup-rules",
+      "label": "Deduplication rules (exact and business-key)",
+      "status": "planned"
+    },
+    {
+      "layer": "silver",
+      "id": "categorical-standardisation",
+      "label": "Categorical standardisation",
+      "status": "planned"
+    },
+    {
+      "layer": "silver",
+      "id": "referential-integrity",
+      "label": "Referential integrity checks: application → student, application → course, course → university",
+      "status": "planned"
+    },
+    {
+      "layer": "silver",
+      "id": "rejected-table",
+      "label": "Rejected-records table with reasons",
+      "status": "planned"
+    },
+    {
+      "layer": "gold",
+      "id": "prototype-aggregations",
+      "label": "Prototype aggregations: student nationality and education-level distributions in PySpark, built on Silver students data",
+      "status": "in_progress"
+    },
+    {
+      "layer": "gold",
+      "id": "gold_application_summary",
+      "label": "gold_application_summary",
+      "status": "planned"
+    },
+    {
+      "layer": "gold",
+      "id": "gold_application_status_summary",
+      "label": "gold_application_status_summary",
+      "status": "planned"
+    },
+    {
+      "layer": "gold",
+      "id": "gold_university_performance",
+      "label": "gold_university_performance",
+      "status": "planned"
+    },
+    {
+      "layer": "gold",
+      "id": "gold_course_performance",
+      "label": "gold_course_performance",
+      "status": "planned"
+    },
+    {
+      "layer": "gold",
+      "id": "gold_nationality_summary",
+      "label": "gold_nationality_summary",
+      "status": "planned"
+    },
+    {
+      "layer": "gold",
+      "id": "gold_education_level_summary",
+      "label": "gold_education_level_summary",
+      "status": "planned"
+    }
+  ]
+}

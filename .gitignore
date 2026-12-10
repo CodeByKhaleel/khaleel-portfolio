@@ -23,3 +23,6 @@ Thumbs.db
 
 # The React site serves this image from public/images; keep the local transfer copy untracked.
 /assets/images/khaleel-portrait-cutout.png
+
+# Build-time snapshot of the lakehouse repo (scripts/fetch-lakehouse.mjs)
+/.generated/
