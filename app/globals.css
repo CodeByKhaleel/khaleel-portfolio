@@ -1673,3 +1673,5 @@ img.tool-mark { object-fit: contain; }
 .etl-loop { gap: 6px 22px; }
 .etl-loop li { position: relative; }
 .etl-loop li + li::before { position: absolute; top: 50%; left: -17px; margin: 0; transform: translateY(-50%); }
+/* A trigger that regains focus after a pointer-opened dialog closes shows no ring until Tab is used. */
+[data-quiet-focus]:focus, [data-quiet-focus]:focus-visible { outline: none; box-shadow: none; }
