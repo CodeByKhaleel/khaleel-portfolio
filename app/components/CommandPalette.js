@@ -17,7 +17,7 @@ const ITEMS = [
   { group: "Go to", label: "Approach", hint: "section", go: "/#approach" },
   { group: "Go to", label: "Recommendations", hint: "section", go: "/#recommendations" },
   { group: "Projects", label: "Repeatable Portal Workflows", hint: "case study", go: "/projects/repeatable-workflows/", keywords: "rpa playwright config" },
-  { group: "Projects", label: "University Course & Intake Data", hint: "case study", go: "/projects/university-data-collection/", keywords: "scraping scrapy" },
+  { group: "Projects", label: "From university websites to a standardised course database", hint: "case study", go: "/projects/university-data-collection/", keywords: "scraping scrapy etl course intake university data collection playwright typescript" },
   { group: "Projects", label: "Partner Priority Dashboard", hint: "case study", go: "/projects/partner-priority-dashboard/", keywords: "hackathon mongodb" },
   { group: "Projects", label: "Entry Requirement Monitoring", hint: "case study", go: "/projects/entry-requirement-monitoring/", keywords: "jira bots" },
   { group: "Actions", label: "View resume", hint: "opens PDF", action: "resume" },

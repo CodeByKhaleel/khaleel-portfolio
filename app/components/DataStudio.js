@@ -21,6 +21,8 @@ const GLYPHS = {
   check: <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.500-7-10V6l7-3zM8.500 12l2.500 2.500L15.500 10" />,
   import: <path d="M12 3v12M7 10l5 5 5-5M4 20h16" />,
   chart: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
+  clock: <path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2" />,
+  sheet: <path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6" />,
 };
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -190,7 +192,7 @@ export function PipelineConsole() {
 
 const CARDS = [
   { tag: "Professional work", title: "Repeatable Portal Workflows", badge: "94.6% success rate", text: "A configuration-driven workflow that now covers {{portalCount}} universities without a new bot per site.", stack: [{ name: "Python", icon: "python" }, { name: "TypeScript", icon: "typescript" }, { name: "Playwright", icon: "playwright" }, { name: "JSON config", glyph: "json" }, { name: "MongoDB", icon: "mongodb" }], href: "/projects/repeatable-workflows/", wide: true, stats: [["{{portalCount}}", "universities"], ["4,907", "applications"], ["343h 11m", "runtime"]] },
-  { tag: "Data collection", title: "University Course & Intake Data", badge: "37 scripts created", text: "Source-specific scripts feeding shared normalizers, with quality control before CRM import.", stack: [{ name: "TypeScript", icon: "typescript" }, { name: "Playwright", icon: "playwright" }, { name: "Scrapy", icon: "scrapy" }, { name: "MongoDB", icon: "mongodb" }], href: "/projects/university-data-collection/", stats: [["37", "scripts"], ["72", "universities"]] },
+  { tag: "Data collection", title: "From university websites to a standardised course database", badge: "37 scripts created", text: "Source-specific scripts feeding shared normalizers, with quality control before CRM import.", stack: [{ name: "TypeScript", icon: "typescript" }, { name: "Playwright", icon: "playwright" }, { name: "Scrapy", icon: "scrapy" }, { name: "MongoDB", icon: "mongodb" }], href: "/projects/university-data-collection/", stats: [["37", "scripts"], ["72", "universities"]] },
   { tag: "Hackathon prototype", title: "Partner Priority Dashboard", badge: "Internal challenge winner", text: "A solo dashboard that turned raw MongoDB partner records into filters, charts and a searchable table.", stack: [{ name: "Node.js", icon: "nodedotjs" }, { name: "MongoDB", icon: "mongodb" }, { name: "Codex", icon: "openai" }], href: "/projects/partner-priority-dashboard/", stats: [["Solo", "build"], ["1st", "of 3"]] },
   { tag: "Professional contribution", title: "Entry Requirement Monitoring", badge: "Scheduled checkpoints", text: "A Jira-driven bot that compares university updates with existing records and routes the next action.", stack: [{ name: "Python", icon: "python" }, { name: "Jira", icon: "jira" }, { name: "Scheduled bots", glyph: "bot" }, { name: "MongoDB", icon: "mongodb" }], href: "/projects/entry-requirement-monitoring/", stats: [["Jira", "ticket checkpoint"], ["Daily", "checks"]] },
 ];

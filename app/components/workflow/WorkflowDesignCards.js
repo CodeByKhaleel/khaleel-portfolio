@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { ToolMark } from "../DataStudio";
-import { useTilt } from "./hooks";
+import TiltCard from "./TiltCard";
 import Modal from "./Modal";
 import CheckpointDemo from "./CheckpointDemo";
 import ConfigEditorDemo from "./ConfigEditorDemo";
@@ -19,11 +19,6 @@ const EXAMPLE_ROWS = [
   { field: "has_visa_refusal", raw: "false", clean: "No", rule: "boolean → portal option" },
   { field: "passport_number", raw: "(empty)", clean: "Missing: the bot pauses here", rule: "user fills it in the portal, clicks Resume, the run continues", missing: true },
 ];
-
-function TiltCard({ className = "", children }) {
-  const ref = useTilt(6);
-  return <article ref={ref} className={`detail-card tilt-card ${className}`}>{children}</article>;
-}
 
 function DataFlowAnimation() {
   return (
