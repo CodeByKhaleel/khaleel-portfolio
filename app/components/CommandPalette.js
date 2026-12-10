@@ -20,6 +20,7 @@ const ITEMS = [
   { group: "Projects", label: "From university websites to a standardised course database", hint: "case study", go: "/projects/university-data-collection/", keywords: "scraping scrapy etl course intake university data collection playwright typescript" },
   { group: "Projects", label: "Education Partner Priority Dashboard", hint: "case study", go: "/projects/retail-operations-dashboard/", keywords: "hackathon analytics mongodb redis codex" },
   { group: "Projects", label: "Entry Requirement Monitoring", hint: "case study", go: "/projects/entry-requirement-monitoring/", keywords: "jira bots" },
+  { group: "Projects", label: "Education Analytics Lakehouse", hint: "in progress", go: "/projects/education-analytics-lakehouse/", keywords: "databricks pyspark delta lake unity catalog medallion" },
   { group: "Actions", label: "View resume", hint: "opens PDF", action: "resume" },
   { group: "Actions", label: "Download resume", hint: "PDF", action: "download" },
   { group: "Actions", label: "Copy email address", hint: EMAIL, action: "copy" },

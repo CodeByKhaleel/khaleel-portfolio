@@ -7,6 +7,7 @@ const publicPaths = [
   "/projects/university-data-collection/",
   "/projects/entry-requirement-monitoring/",
   "/projects/retail-operations-dashboard/",
+  "/projects/education-analytics-lakehouse/",
   "/contact/",
 ];
 
