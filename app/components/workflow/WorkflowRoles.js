@@ -3,7 +3,7 @@ import Ownership from "./Ownership";
 const WHO = [
   { who: "Me", tone: "mine", items: ["Data pipelines", "Config model & editor", "Conditional form logic", "Playwright improvements", "Handoffs, retries, run status", "FastAPI · Redis", "Analytics dashboards"] },
   { who: "Teammates", tone: "team", items: ["Chrome extension UI", "Celery", "RabbitMQ", "Initial browser automation", "Docker · AWS ECS Fargate", "Firebase auth", "Bitbucket Pipelines CI/CD"] },
-  { who: "Manager", tone: "lead", items: ["Human-checkpoint approach", "Managed the work"] },
+  { who: "Manager", tone: "lead", items: ["Human-checkpoint approach", "Managed the team"] },
 ];
 
 const MINE = {
