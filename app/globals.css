@@ -1435,6 +1435,15 @@ img.tool-mark { object-fit: contain; }
 .arch-config-code { display: block; margin-top: 8px; max-height: 470px; overflow: auto; font-size: 11px; line-height: 1.55; white-space: pre; }
 .arch-config-str { color: var(--forest); }
 
+.stack-group { margin-top: 22px; }
+.stack-group-title { margin-bottom: 12px; }
+.stack-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.stack-tile { display: flex; align-items: flex-start; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.stack-tile-icons { display: flex; flex: none; gap: 4px; padding: 8px; border-radius: 10px; background: var(--dark-surface, #f4f8f5); }
+.stack-tile-icons .tool-mark { width: 22px; height: 22px; }
+.stack-tile-text strong { display: block; color: var(--ink); font-size: 14px; }
+.stack-tile-text small { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; line-height: 1.45; }
+
 .who-did-what { display: grid; gap: 10px; margin-top: 22px; margin-bottom: 6px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
 .who-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .who-row > .arch-tag { min-width: 84px; justify-content: center; }

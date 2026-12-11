@@ -5,6 +5,7 @@ import LakehouseTracker from "../../components/lakehouse/LakehouseTracker";
 import MedallionDiagram from "../../components/lakehouse/MedallionDiagram";
 import StatusBadge from "../../components/lakehouse/StatusBadge";
 import { lakehouseSummary, loadLakehouse } from "../../components/lakehouse/progress";
+import TechStack from "../../components/workflow/TechStack";
 import content from "../../content.json";
 import { createRouteMetadata } from "../../seo";
 
@@ -13,6 +14,22 @@ export const metadata = createRouteMetadata({
   description: "An independent learning project: an end-to-end Medallion pipeline on synthetic education data with Databricks, PySpark, Delta Lake and Unity Catalog. In progress, with live status from the project repo.",
   path: "/projects/education-analytics-lakehouse/",
 });
+
+const STACK = [
+  {
+    label: "I use these in this project",
+    tone: "mine",
+    items: [
+      { name: "Python", role: "Notebook and pipeline code", tools: [{ icon: "python" }] },
+      { name: "PySpark / Apache Spark", role: "Reading CSVs, transforming and aggregating DataFrames", tools: [{ icon: "apachespark" }] },
+      { name: "Databricks (Free Edition)", role: "Workspace where the notebooks and jobs run", tools: [{ icon: "databricks" }] },
+      { name: "Delta Lake", role: "Table format for every layer", tools: [{ glyph: "delta" }] },
+      { name: "Unity Catalog", role: "Catalog and bronze, silver, gold schemas", tools: [{ glyph: "catalog" }] },
+      { name: "SQL", role: "Querying and checking the tables", tools: [{ glyph: "sql" }] },
+      { name: "Git and GitHub", role: "Version control and the public repo", tools: [{ icon: "git" }, { icon: "github" }] },
+    ],
+  },
+];
 
 export default function EducationAnalyticsLakehousePage() {
   const data = loadLakehouse();
@@ -55,6 +72,7 @@ export default function EducationAnalyticsLakehousePage() {
       <LakehouseTracker data={data} repoUrl={repoUrl} />
       <MedallionDiagram layers={data.layers} statusOf={data.statusOf} />
       <GoldQuestions />
+      <TechStack groups={STACK} />
       <LakehouseDocs docs={data.docs} buildLog={data.buildLog} gallery={data.gallery} />
 
       <section className="section section--compact">
