@@ -24,8 +24,8 @@ const SOURCES = {
     flag: { row: 2, reason: "could not parse intake “Intake: TBC”", fix: "2027-01" },
     load: { loaded: 3, replaced: 2 },
   },
-  lakeview: {
-    name: "Lakeview College",
+  defCollege: {
+    name: "DEF College",
     layout: "Course table",
     log: ["opening source", "reading course list", "reading table rows", "expanding ‘More details’ rows", "returning raw values"],
     raw: [
@@ -41,18 +41,18 @@ const SOURCES = {
     flag: { row: 2, reason: "could not parse intake “Rolling”", fix: "2026-09, 2027-01" },
     load: { loaded: 3, replaced: 1 },
   },
-  harbor: {
-    name: "Harbor Institute",
+  ghiInstitute: {
+    name: "GHI Institute",
     layout: "Downloadable CSV sheet",
     log: ["opening source", "reading course list", "downloading course sheet", "parsing CSV rows", "returning raw values"],
     raw: [
-      { line: "Cyber Security,Masters,Sept 2026 & Feb 2027,1 year,full-time,Harbor Main" },
-      { line: "Mechanical Engineering,Bachelors,Fall 2026,48 months,full time,Harbor Main" },
+      { line: "Cyber Security,Masters,Sept 2026 & Feb 2027,1 year,full-time,GHI Main" },
+      { line: "Mechanical Engineering,Bachelors,Fall 2026,48 months,full time,GHI Main" },
       { line: "Marine Biology,Masters,,24 mo,part time,Bayside" },
     ],
     clean: [
-      ["Cyber Security", "Masters", "2026-09, 2027-02", "12", "Full-time", "Harbor Main"],
-      ["Mechanical Engineering", "Bachelors", "2026-09", "48", "Full-time", "Harbor Main"],
+      ["Cyber Security", "Masters", "2026-09, 2027-02", "12", "Full-time", "GHI Main"],
+      ["Mechanical Engineering", "Bachelors", "2026-09", "48", "Full-time", "GHI Main"],
       ["Marine Biology", "Masters", null, "24", "Part-time", "Bayside"],
     ],
     flag: { row: 2, reason: "could not parse intake (empty cell)", fix: "2027-01" },
@@ -79,7 +79,7 @@ function SourceView({ id, source }) {
       </div>
     );
   }
-  if (id === "lakeview") {
+  if (id === "defCollege") {
     return (
       <div className="etl-src-table-wrap">
         <table className="etl-src-table">
@@ -98,7 +98,7 @@ function SourceView({ id, source }) {
 }
 
 function rawValues(id, r) {
-  if (id === "harbor") return [r.line];
+  if (id === "ghiInstitute") return [r.line];
   return [r.title, r.level, r.start, r.length, r.mode, r.place].filter(Boolean);
 }
 

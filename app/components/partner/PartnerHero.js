@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PARTNERS, TRENDS } from "./data";
 import { TAG_TONE, TagPill, sparkPath } from "./ui";
 
-const HERO_ROWS = ["ABC University", "Lakeview College", "Harbor Institute"].map((name) => PARTNERS.find((p) => p.name === name));
+const HERO_ROWS = ["ABC University", "DEF College", "GHI Institute"].map((name) => PARTNERS.find((p) => p.name === name));
 export default function PartnerHero() {
   const spark = TRENDS.Weekly.rising.series;
   return (

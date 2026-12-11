@@ -11,24 +11,24 @@ const RAW = [
     name: "partners",
     rows: [
       '{ name: "ABC University", country: "UK", tags: ["Express","Priority"], status: "Active" }',
-      '{ name: "Lakeview College", country: "CA", tags: ["Priority","Exclusivity"], status: "Active" }',
-      '{ name: "Harbor Institute", country: "AU", tags: ["At risk","Marketing"], status: "Paused" }',
+      '{ name: "DEF College", country: "CA", tags: ["Priority","Exclusivity"], status: "Active" }',
+      '{ name: "GHI Institute", country: "AU", tags: ["At risk","Marketing"], status: "Paused" }',
     ],
   },
   {
     name: "courses",
     rows: [
       '{ partner: "ABC University", course: "MSc Data Science" }',
-      '{ partner: "Lakeview College", course: "Business Analytics" }',
-      '{ partner: "Harbor Institute", course: "Marine Biology" }',
+      '{ partner: "DEF College", course: "Business Analytics" }',
+      '{ partner: "GHI Institute", course: "Marine Biology" }',
     ],
   },
   {
     name: "search activity",
     rows: [
       '{ term: "data science uk", partner: "ABC University", at: "2026-06-02" }',
-      '{ term: "business analytics canada", partner: "Lakeview College", at: "2026-06-02" }',
-      '{ term: "marine biology", partner: "Harbor Institute", at: "2026-06-03" }',
+      '{ term: "business analytics canada", partner: "DEF College", at: "2026-06-02" }',
+      '{ term: "marine biology", partner: "GHI Institute", at: "2026-06-03" }',
     ],
   },
 ];
@@ -42,8 +42,8 @@ const PIPELINE = [
 
 const SUMMARY = [
   ["ABC University", "W6", "rising", "12 courses"],
-  ["Lakeview College", "W6", "steady", "8 courses"],
-  ["Harbor Institute", "W6", "cooling", "5 courses"],
+  ["DEF College", "W6", "steady", "8 courses"],
+  ["GHI Institute", "W6", "cooling", "5 courses"],
 ];
 
 const FILTERS = {

@@ -8,17 +8,17 @@ function lcg(seed) {
 
 const UNIVERSITIES = [
   ["ABC University", "UK", 2023, "dynamic"],
-  ["Lakeshore College", "Canada", 2023, "static"],
-  ["Redfern Institute", "Australia", 2023, "dynamic"],
-  ["Harcourt University", "UK", 2024, "api"],
-  ["Westvale University", "USA", 2024, "dynamic"],
-  ["Stonegate College", "Ireland", 2024, "static"],
-  ["Meridian University", "Canada", 2025, "dynamic"],
-  ["Ashdown Institute", "UK", 2025, "static"],
-  ["Coralbay University", "Australia", 2025, "api"],
-  ["Pinecrest University", "USA", 2026, "dynamic"],
-  ["Elmwood College", "Ireland", 2026, "static"],
-  ["Silverlake University", "UK", 2026, "dynamic"],
+  ["STU College", "Canada", 2023, "static"],
+  ["VWX Institute", "Australia", 2023, "dynamic"],
+  ["BCD University", "UK", 2024, "api"],
+  ["EFG University", "USA", 2024, "dynamic"],
+  ["HIJ College", "Ireland", 2024, "static"],
+  ["KLM University", "Canada", 2025, "dynamic"],
+  ["NOP Institute", "UK", 2025, "static"],
+  ["QRS University", "Australia", 2025, "api"],
+  ["PQR University", "USA", 2026, "dynamic"],
+  ["TUV College", "Ireland", 2026, "static"],
+  ["WXY University", "UK", 2026, "dynamic"],
 ];
 
 export const universities = UNIVERSITIES.map(([name, country, onboarded_year, portal_type], i) => ({ id: i + 1, name, country, onboarded_year, portal_type }));

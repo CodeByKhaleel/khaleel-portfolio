@@ -23,11 +23,11 @@ export function scoreBreakdown(partner) {
 
 const BASE = [
   { name: "ABC University", country: "United Kingdom", tags: ["Express", "Priority"], status: "Active", recruitment: ["Direct", "Agent network"] },
-  { name: "Lakeview College", country: "Canada", tags: ["Priority", "Exclusivity"], status: "Active", recruitment: ["Direct", "Online"] },
-  { name: "Harbor Institute", country: "Australia", tags: ["At risk", "Marketing"], status: "Paused", recruitment: ["Direct", "Online"] },
-  { name: "Ashford Polytechnic", country: "United Kingdom", tags: ["Express"], status: "Active", recruitment: ["Agent network"] },
-  { name: "Riverside Academy", country: "Australia", tags: ["Priority"], status: "Active", recruitment: ["Direct", "Agent network"] },
-  { name: "Pinecrest University", country: "Canada", tags: ["Exclusivity", "Marketing"], status: "Onboarding", recruitment: ["Online"] },
+  { name: "DEF College", country: "Canada", tags: ["Priority", "Exclusivity"], status: "Active", recruitment: ["Direct", "Online"] },
+  { name: "GHI Institute", country: "Australia", tags: ["At risk", "Marketing"], status: "Paused", recruitment: ["Direct", "Online"] },
+  { name: "JKL Polytechnic", country: "United Kingdom", tags: ["Express"], status: "Active", recruitment: ["Agent network"] },
+  { name: "MNO Academy", country: "Australia", tags: ["Priority"], status: "Active", recruitment: ["Direct", "Agent network"] },
+  { name: "PQR University", country: "Canada", tags: ["Exclusivity", "Marketing"], status: "Onboarding", recruitment: ["Online"] },
 ];
 
 export const PARTNERS = BASE.map((p) => ({ ...p, score: scoreBreakdown(p).score }));
@@ -37,16 +37,16 @@ export const TRENDS = {
   Weekly: {
     labels: ["W1", "W2", "W3", "W4", "W5", "W6"],
     rising: { name: "ABC University", series: [38, 42, 47, 51, 58, 64] },
-    cooling: { name: "Harbor Institute", series: [55, 52, 49, 44, 41, 37] },
+    cooling: { name: "GHI Institute", series: [55, 52, 49, 44, 41, 37] },
   },
   Monthly: {
     labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
-    rising: { name: "Riverside Academy", series: [30, 34, 41, 45, 52, 57] },
-    cooling: { name: "Pinecrest University", series: [49, 50, 46, 42, 40, 35] },
+    rising: { name: "MNO Academy", series: [30, 34, 41, 45, 52, 57] },
+    cooling: { name: "PQR University", series: [49, 50, 46, 42, 40, 35] },
   },
   Quarterly: {
     labels: ["Q1", "Q2", "Q3", "Q4"],
-    rising: { name: "Lakeview College", series: [36, 44, 53, 61] },
-    cooling: { name: "Ashford Polytechnic", series: [58, 51, 47, 40] },
+    rising: { name: "DEF College", series: [36, 44, 53, 61] },
+    cooling: { name: "JKL Polytechnic", series: [58, 51, 47, 40] },
   },
 };
