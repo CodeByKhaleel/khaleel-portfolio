@@ -1,39 +1,15 @@
 import { formatDate } from "./progress";
 
-const DOC_LABELS = {
-  "architecture.md": ["Architecture", "How the layers and schemas fit together"],
-  "engineering-build-log.md": ["Engineering build log", "Decisions, troubleshooting and lessons"],
-  "data-dictionary.md": ["Data dictionary", "Columns and meanings for each dataset"],
-  "data-quality-rules.md": ["Data quality rules", "What Silver checks and why"],
-  "design-decisions.md": ["Design decisions", "Choices made and alternatives considered"],
-};
-const ORDER = Object.keys(DOC_LABELS);
-
-// Links only to docs that exist in the repo; build log and gallery stay hidden until there is content.
+// Build log and gallery stay hidden until there is content. Doc links are not shown.
 export default function LakehouseDocs({ docs, buildLog, gallery }) {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
-  const sortedDocs = [...docs].sort((a, b) => ORDER.indexOf(a.name) - ORDER.indexOf(b.name));
   const logDoc = docs.find((d) => d.name === "engineering-build-log.md");
-  if (!sortedDocs.length && !buildLog.length && !gallery.length) return null;
+  if (!buildLog.length && !gallery.length) return null;
 
   return (
     <section className="section section--compact">
       <div className="container">
         <div className="section-heading"><p className="eyebrow">Documentation</p><h2 className="section-title">Read how it’s built.</h2></div>
-
-        {sortedDocs.length > 0 && (
-          <ul className="lh-docs">
-            {sortedDocs.map((doc) => (
-              <li key={doc.name}>
-                <a href={doc.url} target="_blank" rel="noreferrer">
-                  <strong>{DOC_LABELS[doc.name][0]} <span aria-hidden="true">↗</span></strong>
-                  <small>{DOC_LABELS[doc.name][1]}</small>
-                  <code>docs/{doc.name}</code>
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
 
         {buildLog.length > 0 && logDoc && (
           <article className="detail-card lh-buildlog">

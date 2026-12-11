@@ -1800,11 +1800,6 @@ img.tool-mark { object-fit: contain; }
 .lh-questions ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
 .detail-card.lh-questions li + li { margin-top: 0; }
 .lh-questions li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 10px; color: var(--ink); font-size: 13.5px; }
-.lh-docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 18px 0 0; padding: 0; list-style: none; }
-.lh-docs a { display: grid; gap: 4px; height: 100%; padding: 14px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); background: var(--surface); text-decoration: none; transition: border-color .2s; }
-.lh-docs a:hover { border-color: var(--teal); }
-.lh-docs small { color: var(--muted); font-size: 12.5px; }
-.lh-docs code { color: var(--forest); font: 500 10.5px "IBM Plex Mono", monospace; }
 .lh-buildlog { margin-top: 16px; }
 .lh-buildlog ol { display: grid; gap: 12px; margin: 12px 0; padding: 0; list-style: none; }
 .lh-buildlog time { color: var(--muted); font: 500 11px "IBM Plex Mono", monospace; }
