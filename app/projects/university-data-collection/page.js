@@ -2,7 +2,6 @@ import LegacyPage from "../../components/LegacyPage";
 import EtlDemo from "../../components/etl/EtlDemo";
 import EtlDesignCards from "../../components/etl/EtlDesignCards";
 import Ownership from "../../components/workflow/Ownership";
-import TechStack from "../../components/workflow/TechStack";
 import { createRouteMetadata } from "../../seo";
 
 export const metadata = createRouteMetadata({
@@ -32,30 +31,6 @@ const TEAM = {
   text: "A senior engineer built the pipeline, scheduler, notifications and database setup. Other team members wrote the remaining scripts (186 across the team). Reviewers checked output before load.",
 };
 
-const STACK = [
-  {
-    label: "I worked on this",
-    tone: "mine",
-    items: [
-      { name: "TypeScript", role: "University-specific extraction scripts", tools: [{ icon: "typescript" }] },
-      { name: "Node.js", role: "Script runtime", tools: [{ icon: "nodedotjs" }] },
-      { name: "Playwright (Chromium)", role: "Navigating each site: pages, pagination, dynamic content", tools: [{ icon: "playwright" }] },
-      { name: "cheerio", role: "HTML parsing", tools: [{ icon: "cheerio" }] },
-      { name: "csv-parse", role: "Downloadable course sheets", tools: [{ glyph: "sheet" }] },
-      { name: "MongoDB + Mongoose", role: "Where the loaded data lands", tools: [{ icon: "mongodb" }, { icon: "mongoose" }] },
-    ],
-  },
-  {
-    label: "Part of the platform (built by a senior engineer)",
-    tone: "lead",
-    items: [
-      { name: "Load pipeline", role: "Loads what the scripts return", tools: [{ glyph: "etl" }] },
-      { name: "Job scheduler", role: "Runs the scripts on a schedule", tools: [{ glyph: "clock" }] },
-      { name: "Slack failure alerts", role: "Notifies the team when a run fails", tools: [{ img: "slack" }] },
-    ],
-  },
-];
-
 export default function UniversityDataCollectionPage() {
   return (
     <LegacyPage
@@ -64,7 +39,6 @@ export default function UniversityDataCollectionPage() {
         ETL_DEMO: <EtlDemo />,
         ETL_DESIGN: <EtlDesignCards />,
         ETL_ROLES: <Ownership rows={OWNERSHIP_ROWS} mine={MINE} team={TEAM} />,
-        ETL_STACK: <TechStack groups={STACK} />,
       }}
     />
   );

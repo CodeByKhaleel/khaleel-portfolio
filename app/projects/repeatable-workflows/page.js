@@ -5,7 +5,6 @@ import WorkflowBoard from "../../components/WorkflowBoard";
 import WorkflowHero from "../../components/WorkflowHero";
 import WorkflowDesignCards from "../../components/workflow/WorkflowDesignCards";
 import WorkflowArchitecture from "../../components/workflow/WorkflowArchitecture";
-import WorkflowStack from "../../components/workflow/WorkflowStack";
 import WorkflowRoles from "../../components/workflow/WorkflowRoles";
 import { createRouteMetadata } from "../../seo";
 import { portalCount } from "../../stats";
@@ -28,7 +27,6 @@ export default function RepeatableWorkflowsPage() {
       extraSlots={{
         WORKFLOW_DESIGN: <WorkflowDesignCards hasVideo={hasDemoVideo} />,
         WORKFLOW_ARCH: <WorkflowArchitecture />,
-        WORKFLOW_STACK: <WorkflowStack />,
         WORKFLOW_ROLES: <WorkflowRoles />,
       }}
     />
