@@ -11,7 +11,7 @@ const NODES = [
 ];
 
 const RESPONSE_SAMPLE = `{
-  "partner": "Northbridge University",
+  "partner": "ABC University",
   "country": "United Kingdom",
   "tags": ["Express", "Priority"],
   "strategicScore": 0.82,

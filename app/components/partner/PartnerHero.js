@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PARTNERS, TRENDS } from "./data";
 import { TAG_TONE, TagPill, sparkPath } from "./ui";
 
-const HERO_ROWS = ["Northbridge University", "Lakeview College", "Harbor Institute"].map((name) => PARTNERS.find((p) => p.name === name));
+const HERO_ROWS = ["ABC University", "Lakeview College", "Harbor Institute"].map((name) => PARTNERS.find((p) => p.name === name));
 export default function PartnerHero() {
   const spark = TRENDS.Weekly.rising.series;
   return (
@@ -43,7 +43,7 @@ export default function PartnerHero() {
               </tbody>
             </table>
             <div className="pd-spark-row">
-              <div><span className="portal-card-label">SEARCH INTEREST · NORTHBRIDGE</span><strong className="pd-rising">▲ rising</strong></div>
+              <div><span className="portal-card-label">SEARCH INTEREST · ABC UNIVERSITY</span><strong className="pd-rising">▲ rising</strong></div>
               <svg className="pd-spark" viewBox="0 0 120 32" role="img" aria-label="Sample sparkline trending up">
                 <path d={sparkPath(spark)} pathLength="1" />
               </svg>

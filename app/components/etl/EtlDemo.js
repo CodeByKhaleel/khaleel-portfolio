@@ -7,8 +7,8 @@ import { useReducedMotion } from "../workflow/hooks";
 const FIELDS = ["course", "level", "intakes", "duration_months", "attendance", "campus"];
 
 const SOURCES = {
-  northbridge: {
-    name: "Northbridge University",
+  abcUniversity: {
+    name: "ABC University",
     layout: "Course cards",
     log: ["opening source", "reading course list", "following 'Next page' (2 of 2)", "reading course cards", "returning raw values"],
     raw: [
@@ -70,7 +70,7 @@ const STAGES = [
 ];
 
 function SourceView({ id, source }) {
-  if (id === "northbridge") {
+  if (id === "abcUniversity") {
     return (
       <div className="etl-cards">
         {source.raw.map((r) => (
@@ -104,7 +104,7 @@ function rawValues(id, r) {
 
 export default function EtlDemo() {
   const reducedMotion = useReducedMotion();
-  const [sourceId, setSourceId] = useState("northbridge");
+  const [sourceId, setSourceId] = useState("abcUniversity");
   const [stage, setStage] = useState(0);
   const [autoPlay, setAutoPlay] = useState(true);
   const [logCount, setLogCount] = useState(0);

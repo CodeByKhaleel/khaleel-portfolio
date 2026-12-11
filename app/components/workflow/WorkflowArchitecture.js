@@ -14,8 +14,8 @@ const OWNER_LABEL = { mine: "My work", team: "Teammate", portal: "External site"
 
 // Same shape as the editor demo: sections, each with a validator XPath and steps.
 const CONFIG_SAMPLE = `{
-  "ref": "northbridge-university",
-  "start_url": "https://apply.northbridge.example/portal/",
+  "ref": "abc-university",
+  "start_url": "https://apply.abc-university.example/portal/",
   "sections": [
     {
       "name": "Basic Information",

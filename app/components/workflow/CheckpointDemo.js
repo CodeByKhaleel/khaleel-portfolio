@@ -44,9 +44,9 @@ export default function CheckpointDemo() {
 
       <div className="checkpoint-layout">
         <div className="checkpoint-portal" aria-label="Fictional university portal">
-          <div className="checkpoint-portal-bar"><i /><i /><i /><span>apply.northbridge.example</span></div>
+          <div className="checkpoint-portal-bar"><i /><i /><i /><span>apply.abc-university.example</span></div>
           <div className="checkpoint-portal-body">
-            <p className="checkpoint-portal-title">Northbridge University · Applicant portal</p>
+            <p className="checkpoint-portal-title">ABC University · Applicant portal</p>
             {step <= 0 || step >= 5 ? (
               <div className="checkpoint-fields">
                 {(step >= 5 ? [["Previous school", "Lakeside Senior Secondary"], ["Graduation year", "2017"], ["Grade average", "86%"]] : [["Given name", "Anika"], ["Date of birth", "23/04/1998"], ["Nationality", "India"]]).map(([label, value]) => (

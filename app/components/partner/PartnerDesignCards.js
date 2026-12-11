@@ -10,7 +10,7 @@ import { TagPill } from "./ui";
 const fmt = (n) => (n < 0 ? `−${Math.abs(n).toFixed(2)}` : n.toFixed(2));
 
 function WorkedExample() {
-  const partner = PARTNERS.find((p) => p.name === "Northbridge University");
+  const partner = PARTNERS.find((p) => p.name === "ABC University");
   const b = scoreBreakdown(partner);
   return (
     <div className="pd-worked">

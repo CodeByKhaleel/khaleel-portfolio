@@ -10,7 +10,7 @@ const RAW = [
   {
     name: "partners",
     rows: [
-      '{ name: "Northbridge University", country: "UK", tags: ["Express","Priority"], status: "Active" }',
+      '{ name: "ABC University", country: "UK", tags: ["Express","Priority"], status: "Active" }',
       '{ name: "Lakeview College", country: "CA", tags: ["Priority","Exclusivity"], status: "Active" }',
       '{ name: "Harbor Institute", country: "AU", tags: ["At risk","Marketing"], status: "Paused" }',
     ],
@@ -18,7 +18,7 @@ const RAW = [
   {
     name: "courses",
     rows: [
-      '{ partner: "Northbridge University", course: "MSc Data Science" }',
+      '{ partner: "ABC University", course: "MSc Data Science" }',
       '{ partner: "Lakeview College", course: "Business Analytics" }',
       '{ partner: "Harbor Institute", course: "Marine Biology" }',
     ],
@@ -26,7 +26,7 @@ const RAW = [
   {
     name: "search activity",
     rows: [
-      '{ term: "data science uk", partner: "Northbridge University", at: "2026-06-02" }',
+      '{ term: "data science uk", partner: "ABC University", at: "2026-06-02" }',
       '{ term: "business analytics canada", partner: "Lakeview College", at: "2026-06-02" }',
       '{ term: "marine biology", partner: "Harbor Institute", at: "2026-06-03" }',
     ],
@@ -41,7 +41,7 @@ const PIPELINE = [
 ];
 
 const SUMMARY = [
-  ["Northbridge University", "W6", "rising", "12 courses"],
+  ["ABC University", "W6", "rising", "12 courses"],
   ["Lakeview College", "W6", "steady", "8 courses"],
   ["Harbor Institute", "W6", "cooling", "5 courses"],
 ];
@@ -110,7 +110,7 @@ export default function PartnerDemo() {
   const [autoPlay, setAutoPlay] = useState(true);
   const [step, setStep] = useState(0);
   const [selected, setSelected] = useState({ country: [], tags: [], status: [] });
-  const [expanded, setExpanded] = useState("Northbridge University");
+  const [expanded, setExpanded] = useState("ABC University");
   const [period, setPeriod] = useState("Weekly");
 
   useEffect(() => { if (reducedMotion) setAutoPlay(false); }, [reducedMotion]);

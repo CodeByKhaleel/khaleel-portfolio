@@ -7,7 +7,7 @@ function lcg(seed) {
 }
 
 const UNIVERSITIES = [
-  ["Northbridge University", "UK", 2023, "dynamic"],
+  ["ABC University", "UK", 2023, "dynamic"],
   ["Lakeshore College", "Canada", 2023, "static"],
   ["Redfern Institute", "Australia", 2023, "dynamic"],
   ["Harcourt University", "UK", 2024, "api"],

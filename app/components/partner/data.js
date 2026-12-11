@@ -22,7 +22,7 @@ export function scoreBreakdown(partner) {
 }
 
 const BASE = [
-  { name: "Northbridge University", country: "United Kingdom", tags: ["Express", "Priority"], status: "Active", recruitment: ["Direct", "Agent network"] },
+  { name: "ABC University", country: "United Kingdom", tags: ["Express", "Priority"], status: "Active", recruitment: ["Direct", "Agent network"] },
   { name: "Lakeview College", country: "Canada", tags: ["Priority", "Exclusivity"], status: "Active", recruitment: ["Direct", "Online"] },
   { name: "Harbor Institute", country: "Australia", tags: ["At risk", "Marketing"], status: "Paused", recruitment: ["Direct", "Online"] },
   { name: "Ashford Polytechnic", country: "United Kingdom", tags: ["Express"], status: "Active", recruitment: ["Agent network"] },
@@ -36,7 +36,7 @@ export const PARTNERS = BASE.map((p) => ({ ...p, score: scoreBreakdown(p).score 
 export const TRENDS = {
   Weekly: {
     labels: ["W1", "W2", "W3", "W4", "W5", "W6"],
-    rising: { name: "Northbridge University", series: [38, 42, 47, 51, 58, 64] },
+    rising: { name: "ABC University", series: [38, 42, 47, 51, 58, 64] },
     cooling: { name: "Harbor Institute", series: [55, 52, 49, 44, 41, 37] },
   },
   Monthly: {

@@ -7,7 +7,7 @@ import TiltCard from "../workflow/TiltCard";
 import { highlightJsonLine } from "../workflow/jsonHighlight";
 
 // Fictional site, fake selectors. Shows the shape of a per-site script, not real code.
-const SCRIPT_SKETCH = `// northbridge.ts  ·  fictional site, fake selectors
+const SCRIPT_SKETCH = `// abc-university.ts  ·  fictional site, fake selectors
 import { chromium } from "playwright";
 import * as cheerio from "cheerio";
 import { toStandardRecord } from "./shared/standard-record";
@@ -15,7 +15,7 @@ import { toStandardRecord } from "./shared/standard-record";
 export async function extract() {
   const browser = await chromium.launch();
   const page = await browser.newPage();
-  await page.goto("https://www.northbridge.example/courses");
+  await page.goto("https://www.abc-university.example/courses");
 
   const raw = [];
   while (true) {
