@@ -26,7 +26,7 @@ export default function RepeatableWorkflowsPage() {
       interactiveHero={<WorkflowHero portalCount={portalCount} />}
       interactiveSlot={<WorkflowBoard portalCount={portalCount} />}
       extraSlots={{
-        WORKFLOW_DESIGN: <WorkflowDesignCards hasVideo={hasDemoVideo} portalCount={portalCount} />,
+        WORKFLOW_DESIGN: <WorkflowDesignCards hasVideo={hasDemoVideo} />,
         WORKFLOW_ARCH: <WorkflowArchitecture />,
         WORKFLOW_STACK: <WorkflowStack />,
         WORKFLOW_ROLES: <WorkflowRoles />,

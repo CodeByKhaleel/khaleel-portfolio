@@ -5,7 +5,6 @@ import { ToolMark } from "../DataStudio";
 import TiltCard from "./TiltCard";
 import Modal from "./Modal";
 import CheckpointDemo from "./CheckpointDemo";
-import ConfigEditorDemo from "./ConfigEditorDemo";
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -50,7 +49,7 @@ function VideoModal({ open, onClose }) {
   );
 }
 
-export default function WorkflowDesignCards({ hasVideo = false, portalCount }) {
+export default function WorkflowDesignCards({ hasVideo = false }) {
   const [modal, setModal] = useState(null);
   const close = () => setModal(null);
 
@@ -70,11 +69,11 @@ export default function WorkflowDesignCards({ hasVideo = false, portalCount }) {
             <h3>Onboard portals in a workflow editor</h3>
             <p>I designed the JSON configuration model behind the workflow editor. Each portal is an ordered list of sections and steps, each step an XPath, an action handler and a transform path. Rules such as “section may be unavailable” let one workflow cover several form paths, and changes need no redeploy.</p>
             <p className="design-card-credit">My manager built the UI for editing and onboarding universities.</p>
-            <div className="cfg-mini" aria-hidden="true">
-              <div className="cfg-mini-section"><b>Basic Information</b><code>//h5[…='Basic Information']</code></div>
-              <div className="cfg-mini-steps"><span>First Name <em>type</em></span><span>Date of Birth <em>datepicker</em></span><span>Country <em>typeahead</em></span><span className="is-manual">Consent <em>manual</em></span></div>
-            </div>
-            <div className="design-card-actions"><button type="button" className="button button--secondary" onClick={() => setModal("editor")}>See editor</button></div>
+            <ul className="design-card-points">
+              <li><b>Section:</b> a named part of the form, located by XPath, which can be marked as possibly unavailable.</li>
+              <li><b>Step:</b> one field with its XPath, an action handler such as type, datepicker, typeahead or manual, and a transform path.</li>
+              <li><b>Order:</b> sections and steps run in the order listed, so onboarding a portal is editing configuration, not code.</li>
+            </ul>
           </TiltCard>
           <TiltCard>
             <h3>Design for human checkpoints</h3>
@@ -120,10 +119,6 @@ export default function WorkflowDesignCards({ hasVideo = false, portalCount }) {
           <li><span>04</span>The run continues with the next fields</li>
         </ol>
         <p className="wf-modal-foot">Fictional applicant and values.</p>
-      </Modal>
-
-      <Modal open={modal === "editor"} onClose={close} title="Onboarding a university through configuration" kicker="Workflow editor · mockup" wide>
-        <ConfigEditorDemo portalCount={portalCount} />
       </Modal>
 
       <Modal open={modal === "checkpoint"} onClose={close} title="A run that pauses for a person, then resumes" kicker="Human checkpoint · step-through" wide>
