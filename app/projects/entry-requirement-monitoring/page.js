@@ -1,13 +1,12 @@
-import LegacyPage from "../../components/LegacyPage";
-import EntryMonitoringFlow from "../../components/EntryMonitoringFlow";
+import RedirectPage from "../../components/RedirectPage";
 import { createRouteMetadata } from "../../seo";
 
-export const metadata = createRouteMetadata({
-  title: "University Entry Requirement Monitoring",
-  description: "A ticket-driven workflow checks university entry requirement updates against existing records, with AI-assisted ticket interpretation.",
-  path: "/projects/entry-requirement-monitoring/",
-});
+// Moved to the home page. vercel.json redirects this address permanently; this page is the fallback.
+export const metadata = {
+  ...createRouteMetadata({ title: "University Entry Requirement Monitoring", description: "This page has moved to the home page.", path: "/" }),
+  robots: { index: false, follow: true },
+};
 
-export default function EntryRequirementMonitoringPage() {
-  return <LegacyPage pageKey="entryRequirementMonitoring" entryMonitoringFlow={<EntryMonitoringFlow />} />;
+export default function ProjectsEntryRequirementMonitoringRedirect() {
+  return <RedirectPage to="/#entry-requirement-monitoring" label="this project" />;
 }

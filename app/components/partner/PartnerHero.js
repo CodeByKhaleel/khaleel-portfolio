@@ -8,7 +8,7 @@ export default function PartnerHero() {
   return (
     <section className="page-hero workflow-hero">
       <div className="container">
-        <nav className="breadcrumb" aria-label="Breadcrumb"><Link href="/projects/">Projects</Link><span aria-hidden="true">/</span><span>Hackathon winner</span></nav>
+        <nav className="breadcrumb" aria-label="Breadcrumb"><Link href="/#projects">Projects</Link><span aria-hidden="true">/</span><span>Hackathon winner</span></nav>
         <div className="workflow-hero-grid">
           <div className="workflow-hero-copy">
             <p className="eyebrow">Analytics · Data mining · AI-assisted build</p>

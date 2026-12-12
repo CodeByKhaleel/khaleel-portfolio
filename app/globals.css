@@ -1733,3 +1733,53 @@ img.tool-mark { object-fit: contain; }
 
 /* Looping animations stop while their section is off screen (see OffscreenPause). */
 .is-offscreen, .is-offscreen * { animation-play-state: paused !important; }
+
+/* ---- Project chapters: every case study on the home page; each opens as it arrives and closes as it leaves ---- */
+.chapters { position: relative; padding: clamp(56px, 7vw, 100px) 0 clamp(40px, 5vw, 72px); background: #0c1f19; }
+.chapters-intro .eyebrow { color: #5fe3b4; }
+.chapters-intro .section-title { color: #f2fbf6; }
+.chapters-intro .lead { color: #a9c9bb; }
+
+/* Project switcher: a pill fixed to the bottom of the screen while a chapter is on screen, with a reading-progress fill */
+.chapters-nav { position: fixed; right: 0; bottom: 18px; left: 0; z-index: 30; display: flex; justify-content: center; padding: 0 12px; opacity: 0; pointer-events: none; transform: translateY(16px); transition: opacity .3s ease, transform .3s ease; }
+.chapters.has-active .chapters-nav { opacity: 1; transform: none; }
+.chapters-nav ol { display: flex; gap: 4px; max-width: 100%; margin: 0; padding: 5px; overflow-x: auto; border: 1px solid rgb(255 255 255 / 12%); border-radius: 999px; background: rgb(12 31 25 / 94%); box-shadow: 0 12px 34px rgb(0 0 0 / 28%); list-style: none; scrollbar-width: none; }
+.chapters.has-active .chapters-nav ol { pointer-events: auto; }
+.chapters-nav a { position: relative; display: flex; align-items: baseline; gap: 8px; padding: 6px 13px; overflow: hidden; border-radius: 999px; color: #a9c9bb; font-size: 12.5px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: color .25s, background .25s; }
+.chapters-nav a:hover { color: #f2fbf6; }
+.chapters-nav a::after { position: absolute; right: 12px; bottom: 3px; left: 12px; height: 2px; border-radius: 2px; background: #0b1f19; content: ""; opacity: 0; transform: scaleX(var(--p, 0)); transform-origin: left; }
+.chapters-nav a.is-active { color: #0b1f19; background: #5fe3b4; font-weight: 600; }
+.chapters-nav a.is-active::after { opacity: .35; }
+.chapters-nav-num { font: 500 11px var(--font-plex-mono), monospace; }
+@media (max-width: 760px) {
+  .chapters-nav { bottom: 12px; }
+  .chapters-nav-label { display: none; }
+  .chapters-nav a.is-active .chapters-nav-label { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) { .chapters-nav { transition: none; } }
+
+/* A chapter: the full case study on a light surface over the dark stage */
+.chapter { position: relative; margin-bottom: clamp(28px, 4vw, 56px); scroll-margin-top: 72px; }
+.chapter:last-of-type { margin-bottom: 0; }
+.chapter-surface { position: relative; padding-bottom: clamp(24px, 4vw, 48px); overflow: clip; background: var(--canvas); transform-origin: 50% 0; }
+.chapter[data-phase="close"] .chapter-surface { transform-origin: 50% 100%; }
+.chapter.is-moving .chapter-surface {
+  --shape: max(calc(1 - var(--open, 1)), var(--close, 0));
+  border-radius: calc(36px * var(--shape));
+  opacity: calc(1 - var(--close, 0) * .55);
+  transform: scale(calc(1 - var(--shape) * .08));
+}
+.chapter-tag { display: flex; align-items: center; gap: 12px; margin-top: 0; margin-bottom: 0; padding-top: clamp(28px, 4vw, 44px); color: var(--forest); font: 600 12px var(--font-plex-mono), monospace; letter-spacing: .08em; text-transform: uppercase; }
+.chapter-count { padding: 3px 10px; border-radius: 999px; color: #fff; background: var(--forest); font-size: 11px; }
+/* Breadcrumbs pointed at the old project pages; inside a chapter the tag above replaces them. */
+.chapter .breadcrumb { display: none; }
+.chapter .page-hero { padding-top: clamp(20px, 3vw, 36px); }
+
+/* 404 page */
+.not-found { min-height: 60vh; }
+.not-found .button-row { margin-top: 22px; }
+.not-found-count { margin-top: 18px; color: var(--muted); font-size: 14px; }
+
+/* The browser skips layout and paint for case-study sections far off screen until they come near.
+   "auto" remembers each section's real height once it has rendered, so scrolling stays stable. */
+.chapter-surface section { content-visibility: auto; contain-intrinsic-size: auto 600px; }

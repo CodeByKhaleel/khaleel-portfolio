@@ -11,10 +11,12 @@ function withBasePath(markup) {
     .replace(/srcset="([^"]*)"/g, (_, list) => `srcset="${list.replace(/(^|,\s*)\/(?!\/)/g, `$1${basePath}/`)}"`);
 }
 
-export default function LegacyPage({ pageKey, interactiveSlot, interactiveHero, dataCollectionFlow, entryMonitoringFlow, homeDemo, homeApproach, homeProjects, homeRecommendations, extraSlots = {}, tokens = {} }) {
+export default function LegacyPage({ pageKey, embedded = false, idPrefix = "", interactiveSlot, interactiveHero, dataCollectionFlow, entryMonitoringFlow, homeDemo, homeApproach, homeProjects, homeRecommendations, extraSlots = {}, tokens = {} }) {
   let markup = pageContent[pageKey];
   if (typeof markup !== "string") return null;
   markup = fillStats(markup);
+  // Several case studies share the home page, so their ids get a prefix to stay unique.
+  if (idPrefix) markup = markup.replace(/\b(id|aria-describedby|aria-controls|aria-labelledby)="([^"]+)"/g, (m, attr, value) => `${attr}="${value.split(" ").map((v) => idPrefix + v).join(" ")}"`);
   // Page-specific values computed at build time, e.g. {{lakehouseSummary}}.
   markup = markup.replace(/\{\{(\w+)\}\}/g, (token, key) => (key in tokens ? String(tokens[key]).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]) : token));
 
@@ -43,15 +45,17 @@ export default function LegacyPage({ pageKey, interactiveSlot, interactiveHero, 
   };
   const parts = updatedMarkup.split(new RegExp(`<!--(${Object.keys(slots).join("|")})-->`));
   if (parts.length > 1) {
+    const Wrapper = embedded ? "div" : "main";
     return (
-      <main id="main">
+      <Wrapper id={embedded ? undefined : "main"}>
         {parts.map((part, index) => {
           if (index % 2 === 1) return slots[part] ? <div key={`slot-${index}`}>{slots[part]}</div> : null;
           return part ? <div key={`markup-${index}`} dangerouslySetInnerHTML={{ __html: withBasePath(part) }} /> : null;
         })}
-      </main>
+      </Wrapper>
     );
   }
 
+  if (embedded) return <div dangerouslySetInnerHTML={{ __html: withBasePath(updatedMarkup) }} />;
   return <main id="main" dangerouslySetInnerHTML={{ __html: withBasePath(updatedMarkup) }} />;
 }

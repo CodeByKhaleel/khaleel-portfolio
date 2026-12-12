@@ -21,7 +21,7 @@ export function SectionBands() {
   useEffect(() => {
     const path = pathname.replace(/\/$/, "") || "/";
     if (path !== "/" && path !== "/projects") return;
-    const sections = Array.from(document.querySelectorAll("main section")).filter((el) => !el.parentElement.closest("section") && !el.matches(".hero"));
+    const sections = Array.from(document.querySelectorAll("main section")).filter((el) => !el.parentElement.closest("section") && !el.matches(".hero, .chapters"));
     document.documentElement.classList.add("has-bands");
     sections.forEach((el, i) => el.classList.toggle("section-band--alt", i % 2 === 1));
     return () => {
@@ -37,7 +37,11 @@ export function OffscreenPause() {
   const pathname = usePathname();
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return undefined;
-    const sections = Array.from(document.querySelectorAll("main section")).filter((el) => !el.parentElement.closest("section"));
+    // Top-level sections, plus the sections inside each project chapter on the home page.
+    const sections = Array.from(document.querySelectorAll("main section")).filter((el) => {
+      const outer = el.parentElement.closest("section");
+      return !outer || outer.matches(".chapters");
+    });
     const io = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle("is-offscreen", !e.isIntersecting)), { rootMargin: "100px 0px" });
     sections.forEach((el) => io.observe(el));
     return () => { io.disconnect(); sections.forEach((el) => el.classList.remove("is-offscreen")); };

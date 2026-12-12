@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useReducedMotion } from "../workflow/hooks";
+import { useInView } from "../useInView";
 import { PARTNERS, TRENDS, scoreBreakdown } from "./data";
 import { TagPill, sparkPath } from "./ui";
 
@@ -112,21 +113,25 @@ export default function PartnerDemo() {
   const [selected, setSelected] = useState({ country: [], tags: [], status: [] });
   const [expanded, setExpanded] = useState("ABC University");
   const [period, setPeriod] = useState("Weekly");
+  // Only animate while the demo is on screen and the tab is visible.
+  const [demoRef, active] = useInView();
 
   useEffect(() => { if (reducedMotion) setAutoPlay(false); }, [reducedMotion]);
   useEffect(() => {
-    if (!autoPlay) return undefined;
+    if (!autoPlay || !active) return undefined;
     const timer = window.setTimeout(() => setStage((s) => (s + 1) % STAGES.length), 6400);
     return () => window.clearTimeout(timer);
-  }, [autoPlay, stage]);
+  }, [autoPlay, stage, active]);
 
   // Small within-stage sequences: pipeline lines, cache requests, a filter being applied.
   useEffect(() => {
     if (reducedMotion) { setStep(9); return undefined; }
+    if (!active) return undefined;
     setStep(0);
-    const timer = window.setInterval(() => setStep((n) => (n >= 9 ? n : n + 1)), 560);
+    // Stops itself once the sequence is complete instead of ticking forever.
+    const timer = window.setInterval(() => setStep((n) => { if (n >= 9) { window.clearInterval(timer); return n; } return n + 1; }), 560);
     return () => window.clearInterval(timer);
-  }, [stage, reducedMotion]);
+  }, [stage, reducedMotion, active]);
 
   useEffect(() => {
     if (stage !== 3 || !autoPlay) return;
@@ -152,7 +157,7 @@ export default function PartnerDemo() {
   const trend = TRENDS[period];
 
   return (
-    <section className="section section--compact">
+    <section ref={demoRef} className="section section--compact">
       <div className="container">
         <div className="workflow-board interactive-workflow pd-board">
           <div className="workflow-board-header">
