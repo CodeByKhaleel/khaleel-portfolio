@@ -26,7 +26,6 @@ const ITEMS = [
   { group: "Actions", label: "Copy email address", hint: EMAIL, action: "copy" },
   { group: "Actions", label: "Open LinkedIn", hint: "external", href: "https://www.linkedin.com/in/mohammedkhaleelulah/" },
   { group: "Actions", label: "Open GitHub", hint: "external", href: "https://github.com/CodeByKhaleel" },
-  { group: "Actions", label: "Switch theme", hint: "light / dark", action: "theme", keywords: "dark light mode" },
 ];
 
 export default function CommandPalette() {
@@ -99,13 +98,6 @@ export default function CommandPalette() {
     if (item.action === "copy") {
       try { await navigator.clipboard.writeText(EMAIL); setNote("Email address copied"); } catch { setNote(`Copy failed - ${EMAIL}`); }
       return;
-    }
-    if (item.action === "theme") {
-      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-      document.documentElement.dataset.theme = next;
-      try { localStorage.setItem("portfolio-theme", next); } catch {}
-      window.dispatchEvent(new StorageEvent("storage", { key: "portfolio-theme", newValue: next }));
-      setOpen(false);
     }
   }
 

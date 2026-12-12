@@ -106,7 +106,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `(function(){var theme='light';try{var saved=localStorage.getItem('portfolio-theme');if(saved==='dark'||saved==='light')theme=saved;}catch(e){}document.documentElement.dataset.theme=theme;})();` }} />
+        <script dangerouslySetInnerHTML={{ __html: `document.documentElement.dataset.theme='light';` }} />
       </head>
       <body>
         <script
