@@ -6,7 +6,7 @@ import Link from "next/link";
 
 const items = [
   ["Home", "/"],
-  ["Projects", "/projects/"],
+  ["Projects", "/#projects"],
   ["Contact", "/#contact"],
 ];
 
@@ -44,7 +44,7 @@ export default function Navigation() {
           {items.map(([label, href]) => {
             const active = href === "/"
               ? pathname === "/"
-              : href === "/projects/"
+              : href === "/#projects"
                 ? pathname.startsWith("/projects/")
               : pathname === href;
             return (

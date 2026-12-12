@@ -1,7 +1,7 @@
 // The public sample dashboard (PulseOps, a retail mockup of this dashboard). The Vercel link
 // is unchanged; the custom-domain button appears only once `links.partnerDashboardCustom`
 // is set in content.json.
-const LIVE_URL = "https://retail-ops-dashboard-9faf.vercel.app/";
+const LIVE_URL = "https://dashboard.mohammed-khaleelullah.in/";
 
 export default function PartnerLinks({ customUrl }) {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";

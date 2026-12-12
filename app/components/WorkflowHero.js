@@ -87,7 +87,7 @@ export default function WorkflowHero({ portalCount }) {
   return (
     <section ref={heroRef} className="page-hero workflow-hero">
       <div className="container">
-        <nav className="breadcrumb" aria-label="Breadcrumb"><a data-route="/projects/" href="/projects/">Projects</a><span aria-hidden="true">/</span><span>Professional work</span></nav>
+        <nav className="breadcrumb" aria-label="Breadcrumb"><a href="/#projects">Projects</a><span aria-hidden="true">/</span><span>Professional work</span></nav>
         <div className="workflow-hero-grid">
           <div className="workflow-hero-copy">
             <p className="eyebrow">Data transformation · Browser automation · Human-in-the-loop</p>

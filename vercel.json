@@ -1,7 +1,23 @@
 {
   "redirects": [
-    { "source": "/resume.pdf", "destination": "/mohammed_khaleelullah_data_engineer.pdf", "permanent": false },
-    { "source": "/projects/partner-priority-dashboard", "destination": "/projects/retail-operations-dashboard/", "permanent": true },
-    { "source": "/projects/partner-priority-dashboard/", "destination": "/projects/retail-operations-dashboard/", "permanent": true }
+    {"source": "/resume.pdf", "destination": "/mohammed_khaleelullah_data_engineer.pdf", "permanent": false},
+    {"source": "/projects", "destination": "/#projects", "permanent": true},
+    {"source": "/projects/", "destination": "/#projects", "permanent": true},
+    {"source": "/projects/repeatable-workflows", "destination": "/#repeatable-workflows", "permanent": true},
+    {"source": "/projects/repeatable-workflows/", "destination": "/#repeatable-workflows", "permanent": true},
+    {"source": "/projects/university-data-collection", "destination": "/#university-data-collection", "permanent": true},
+    {"source": "/projects/university-data-collection/", "destination": "/#university-data-collection", "permanent": true},
+    {"source": "/projects/retail-operations-dashboard", "destination": "/#retail-operations-dashboard", "permanent": true},
+    {"source": "/projects/retail-operations-dashboard/", "destination": "/#retail-operations-dashboard", "permanent": true},
+    {"source": "/projects/entry-requirement-monitoring", "destination": "/#entry-requirement-monitoring", "permanent": true},
+    {"source": "/projects/entry-requirement-monitoring/", "destination": "/#entry-requirement-monitoring", "permanent": true},
+    {"source": "/projects/education-analytics-lakehouse", "destination": "/#education-analytics-lakehouse", "permanent": true},
+    {"source": "/projects/education-analytics-lakehouse/", "destination": "/#education-analytics-lakehouse", "permanent": true},
+    {"source": "/projects/partner-priority-dashboard", "destination": "/#retail-operations-dashboard", "permanent": true},
+    {"source": "/projects/partner-priority-dashboard/", "destination": "/#retail-operations-dashboard", "permanent": true},
+    {"source": "/about", "destination": "/", "permanent": true},
+    {"source": "/about/", "destination": "/", "permanent": true},
+    {"source": "/experience", "destination": "/#experience", "permanent": true},
+    {"source": "/experience/", "destination": "/#experience", "permanent": true}
   ]
 }

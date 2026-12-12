@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "../workflow/hooks";
+import { useInView } from "../useInView";
 
 // Illustrative only: fictional universities, values, selectors and counts.
 const FIELDS = ["course", "level", "intakes", "duration_months", "attendance", "campus"];
@@ -108,29 +109,31 @@ export default function EtlDemo() {
   const [stage, setStage] = useState(0);
   const [autoPlay, setAutoPlay] = useState(true);
   const [logCount, setLogCount] = useState(0);
+  // Only animate while the demo is on screen and the tab is visible.
+  const [demoRef, active] = useInView();
   const source = SOURCES[sourceId];
 
   useEffect(() => { if (reducedMotion) setAutoPlay(false); }, [reducedMotion]);
   useEffect(() => {
-    if (!autoPlay) return undefined;
+    if (!autoPlay || !active) return undefined;
     const timer = window.setTimeout(() => setStage((s) => (s + 1) % STAGES.length), 5600);
     return () => window.clearTimeout(timer);
-  }, [autoPlay, stage]);
+  }, [autoPlay, stage, active]);
 
   // Script log lines appear one by one during the extract stage.
   useEffect(() => {
     if (stage !== 1) return undefined;
-    if (reducedMotion) { setLogCount(source.log.length); return undefined; }
+    if (reducedMotion || !active) { setLogCount(source.log.length); return undefined; }
     setLogCount(0);
     const timer = window.setInterval(() => setLogCount((n) => { if (n >= source.log.length) { window.clearInterval(timer); return n; } return n + 1; }), 520);
     return () => window.clearInterval(timer);
-  }, [stage, sourceId, reducedMotion, source.log.length]);
+  }, [stage, sourceId, reducedMotion, source.log.length, active]);
 
   const go = (next) => { setAutoPlay(false); setStage(next); };
   const reviewed = stage >= 3;
 
   return (
-    <section className="section section--compact">
+    <section ref={demoRef} className="section section--compact">
       <div className="container">
         <div className="workflow-board interactive-workflow etl-board">
           <div className="workflow-board-header">

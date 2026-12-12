@@ -1,34 +1,12 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
-import LegacyPage from "../../components/LegacyPage";
-import WorkflowBoard from "../../components/WorkflowBoard";
-import WorkflowHero from "../../components/WorkflowHero";
-import WorkflowDesignCards from "../../components/workflow/WorkflowDesignCards";
-import WorkflowArchitecture from "../../components/workflow/WorkflowArchitecture";
-import WorkflowRoles from "../../components/workflow/WorkflowRoles";
+import RedirectPage from "../../components/RedirectPage";
 import { createRouteMetadata } from "../../seo";
-import { portalCount } from "../../stats";
 
-export const metadata = createRouteMetadata({
-  title: "Turning Repetitive Submissions into Repeatable Workflows",
-  description: "Student data from MongoDB transformed into each portal's format, filled by configurable Playwright browser automation, with human checkpoints for OTP and CAPTCHA.",
-  path: "/projects/repeatable-workflows/",
-});
+// Moved to the home page. vercel.json redirects this address permanently; this page is the fallback.
+export const metadata = {
+  ...createRouteMetadata({ title: "Turning Repetitive Submissions into Repeatable Workflows", description: "This page has moved to the home page.", path: "/" }),
+  robots: { index: false, follow: true },
+};
 
-// The "Watch demo" button only appears once both media files are committed.
-const hasDemoVideo = ["demo.mp4", "poster.jpg"].every((file) => existsSync(join(process.cwd(), "public", "media", file)));
-
-export default function RepeatableWorkflowsPage() {
-  return (
-    <LegacyPage
-      pageKey="repeatableWorkflows"
-      interactiveHero={<WorkflowHero portalCount={portalCount} />}
-      interactiveSlot={<WorkflowBoard portalCount={portalCount} />}
-      extraSlots={{
-        WORKFLOW_DESIGN: <WorkflowDesignCards hasVideo={hasDemoVideo} />,
-        WORKFLOW_ARCH: <WorkflowArchitecture />,
-        WORKFLOW_ROLES: <WorkflowRoles />,
-      }}
-    />
-  );
+export default function ProjectsRepeatableWorkflowsRedirect() {
+  return <RedirectPage to="/#repeatable-workflows" label="this project" />;
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef } from "react";
+import { createPortal } from "react-dom";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), video[controls], [tabindex]:not([tabindex="-1"])';
 
@@ -67,7 +68,8 @@ export default function Modal({ open, onClose, title, kicker, wide = false, chil
   }, [open]);
 
   if (!open) return null;
-  return (
+  // Rendered into <body> so a transformed ancestor (the home page project chapters) cannot trap it.
+  return createPortal(
     <div className="palette-backdrop wf-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <div ref={dialogRef} className={`palette wf-modal${wide ? " wf-modal--wide" : ""}`} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}>
         <div className="wf-modal-head">
@@ -76,6 +78,7 @@ export default function Modal({ open, onClose, title, kicker, wide = false, chil
         </div>
         <div className="wf-modal-body">{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
