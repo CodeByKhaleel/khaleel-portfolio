@@ -1,3 +1,4 @@
+import { Amiri, IBM_Plex_Mono, Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import Navigation from "./components/Navigation";
@@ -6,8 +7,14 @@ import CountUpMetrics from "./components/CountUpMetrics";
 import MetricTooltips from "./components/MetricTooltips";
 import ContactCard from "./components/ContactCard";
 import CommandPalette from "./components/CommandPalette";
-import { ScrollReveal, SectionBands } from "./components/DataStudio";
+import { OffscreenPause, ScrollReveal, SectionBands } from "./components/PageEffects";
 import { siteUrl } from "./seo";
+
+const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
+const manrope = Manrope({ subsets: ["latin"], display: "swap", variable: "--font-manrope" });
+const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], display: "swap", preload: false, variable: "--font-plex-mono" });
+const amiri = Amiri({ subsets: ["arabic"], weight: "700", display: "swap", preload: false, variable: "--font-amiri" });
+const fontVariables = [inter.variable, manrope.variable, plexMono.variable, amiri.variable].join(" ");
 
 const profilePageSchema = {
   "@context": "https://schema.org",
@@ -31,8 +38,8 @@ const profilePageSchema = {
     url: `${siteUrl}/`,
     image: {
       "@type": "ImageObject",
-      url: `${siteUrl}/images/khaleel-portrait-cutout.png`,
-      contentUrl: `${siteUrl}/images/khaleel-portrait-cutout.png`,
+      url: `${siteUrl}/images/khaleel-portrait-cutout-960.webp`,
+      contentUrl: `${siteUrl}/images/khaleel-portrait-cutout-960.webp`,
       caption: "Mohammed Khaleelullah, Data Engineer",
     },
     sameAs: [
@@ -86,10 +93,10 @@ export const metadata = {
       "Chennai-based Data Engineer and Automation Engineer building Python ETL, web scraping, data quality, and workflow automation systems. Explore projects or contact Mohammed Khaleelullah about an opportunity.",
     images: [
       {
-        url: "/images/portfolio-social-preview.png",
+        url: "/images/portfolio-social-preview.jpg",
         alt: "Mohammed Khaleelullah, Data Engineer, with Python, web scraping, ETL, automation, and backend development.",
-        width: 1734,
-        height: 907,
+        width: 1200,
+        height: 628,
       },
     ],
   },
@@ -98,16 +105,13 @@ export const metadata = {
     title: "Mohammed Khaleelullah | Data Engineer & Automation Engineer",
     description:
       "Chennai-based Data Engineer and Automation Engineer building Python ETL, web scraping, data quality, and workflow automation systems. Explore projects or contact Mohammed Khaleelullah about an opportunity.",
-    images: ["/images/portfolio-social-preview.png"],
+    images: ["/images/portfolio-social-preview.jpg"],
   },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: `document.documentElement.dataset.theme='light';` }} />
-      </head>
+    <html lang="en" className={fontVariables}>
       <body>
         <script
           type="application/ld+json"
@@ -121,6 +125,7 @@ export default function RootLayout({ children }) {
         <CommandPalette />
         <ScrollReveal />
         <SectionBands />
+        <OffscreenPause />
         {children}
         <SiteFooter />
         <Analytics />

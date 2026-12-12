@@ -6,7 +6,9 @@ function withBasePath(markup) {
   const cleanMarkup = markup.replace(/\sdata-route="[^"]*"/g, "");
   if (!basePath) return cleanMarkup;
 
-  return cleanMarkup.replace(/(href|src)="\/(?!\/)/g, `$1="${basePath}/`);
+  return cleanMarkup
+    .replace(/(href|src)="\/(?!\/)/g, `$1="${basePath}/`)
+    .replace(/srcset="([^"]*)"/g, (_, list) => `srcset="${list.replace(/(^|,\s*)\/(?!\/)/g, `$1${basePath}/`)}"`);
 }
 
 export default function LegacyPage({ pageKey, interactiveSlot, interactiveHero, dataCollectionFlow, entryMonitoringFlow, homeDemo, homeApproach, homeProjects, homeRecommendations, extraSlots = {}, tokens = {} }) {

@@ -17,7 +17,7 @@ export default function sitemap() {
   return publicPaths.map((path) => ({
     url: new URL(path, `${siteUrl}/`).toString(),
     ...(path === "/"
-      ? { images: [`${siteUrl}/images/khaleel-portrait-cutout.png`] }
+      ? { images: [`${siteUrl}/images/khaleel-portrait-cutout-960.webp`] }
       : {}),
   }));
 }

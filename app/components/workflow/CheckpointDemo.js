@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "./hooks";
+import { useInView } from "../useInView";
 
 // Fictional portal and applicant. Shows how a run pauses for a person and resumes.
 const STEPS = [
@@ -19,20 +20,21 @@ export default function CheckpointDemo() {
   const reducedMotion = useReducedMotion();
   const [step, setStep] = useState(0);
   const [autoPlay, setAutoPlay] = useState(true);
+  const [demoRef, active] = useInView();
 
   useEffect(() => { if (reducedMotion) setAutoPlay(false); }, [reducedMotion]);
   useEffect(() => {
-    if (!autoPlay) return undefined;
+    if (!autoPlay || !active) return undefined;
     const timer = window.setInterval(() => setStep((current) => (current + 1) % STEPS.length), 2600);
     return () => window.clearInterval(timer);
-  }, [autoPlay]);
+  }, [autoPlay, active]);
 
   const current = STEPS[step];
   const logLines = STEPS.slice(0, step + 1).flatMap((item) => item.log);
   const go = (next) => { setAutoPlay(false); setStep(Math.max(0, Math.min(STEPS.length - 1, next))); };
 
   return (
-    <div className="checkpoint-demo">
+    <div ref={demoRef} className="checkpoint-demo">
       <div className="workflow-tabs" role="group" aria-label="Checkpoint demo steps">
         {STEPS.map((item, index) => (
           <button key={item.label} type="button" className={`workflow-tab${index === step ? " workflow-tab--active" : ""}`} aria-pressed={index === step} onClick={() => go(index)}>

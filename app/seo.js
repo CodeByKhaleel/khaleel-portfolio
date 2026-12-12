@@ -1,7 +1,7 @@
 export const siteUrl = "https://www.mohammed-khaleelullah.in";
 const personName = "Mohammed Khaleelullah";
 const siteName = `${personName} — Data & Automation Engineer`;
-const socialImage = "/images/portfolio-social-preview.png";
+const socialImage = "/images/portfolio-social-preview.jpg";
 const socialImageAlt = "Mohammed Khaleelullah, Data Engineer, with Python, web scraping, ETL, automation, and backend development.";
 
 export function createRouteMetadata({ title, description, path }) {
@@ -32,7 +32,7 @@ export function createRouteMetadata({ title, description, path }) {
       siteName,
       title: shareTitle,
       description,
-      images: [{ url: socialImage, alt: socialImageAlt, width: 1734, height: 907 }],
+      images: [{ url: socialImage, alt: socialImageAlt, width: 1200, height: 628 }],
     },
     twitter: {
       card: "summary_large_image",

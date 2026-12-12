@@ -94,7 +94,7 @@ The production domain is [https://www.mohammed-khaleelullah.in](https://www.moha
 
 - Route metadata is centralized in `app/seo.js`; the home page metadata is in `app/layout.js`.
 - Canonical URLs use `https://www.mohammed-khaleelullah.in`.
-- Open Graph and Twitter metadata use `public/images/portfolio-social-preview.png`.
+- Open Graph and Twitter metadata use `public/images/portfolio-social-preview.jpg`.
 - `app/sitemap.js` lists the public content routes; `app/robots.js` references the sitemap.
 - Vercel Web Analytics is rendered by the root layout. Enable Web Analytics in the Vercel project dashboard to collect page views and view them under the project’s Analytics section.
 

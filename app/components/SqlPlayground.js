@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { TABLES, COLLECTIONS, SCHEMA } from "./playground/data";
-import { runSql } from "./playground/sql";
-import { runMongo } from "./playground/mongo";
 
 const PRESETS = {
   postgres: [
@@ -24,9 +22,18 @@ const PRESETS = {
 
 const DIALECTS = { postgres: "PostgreSQL", mongodb: "MongoDB" };
 
-function execute(dialect, query) {
-  const started = performance.now();
+// The query engines are only downloaded when the playground comes near the screen or is used.
+let enginesPromise;
+function loadEngines() {
+  enginesPromise ||= Promise.all([import("./playground/sql"), import("./playground/mongo")])
+    .then(([sql, mongo]) => ({ runSql: sql.runSql, runMongo: mongo.runMongo }));
+  return enginesPromise;
+}
+
+async function execute(dialect, query) {
   try {
+    const { runSql, runMongo } = await loadEngines();
+    const started = performance.now();
     const out = dialect === "postgres" ? runSql(query, TABLES) : runMongo(query, COLLECTIONS);
     return { ...out, ms: performance.now() - started };
   } catch (error) {
@@ -42,11 +49,26 @@ export default function SqlPlayground() {
   const [result, setResult] = useState(null);
   const query = queries[dialect];
 
-  useEffect(() => { setResult(execute("postgres", PRESETS.postgres[0].query)); }, []);
+  const sectionRef = useRef(null);
+  const runIdRef = useRef(0);
 
   function run(nextDialect = dialect, nextQuery = queries[nextDialect]) {
-    setResult(execute(nextDialect, nextQuery));
+    const id = ++runIdRef.current;
+    execute(nextDialect, nextQuery).then((next) => { if (id === runIdRef.current) setResult(next); });
   }
+
+  useEffect(() => {
+    const runFirst = () => run("postgres", PRESETS.postgres[0].query);
+    const el = sectionRef.current;
+    if (!el || !("IntersectionObserver" in window)) { runFirst(); return undefined; }
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) { io.disconnect(); if (runIdRef.current === 0) runFirst(); }
+    }, { rootMargin: "400px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+    // Runs once on mount; run() only reads state through its arguments here.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   function pickDialect(next) {
     setDialect(next);
     run(next);
@@ -63,7 +85,7 @@ export default function SqlPlayground() {
   const isMongo = dialect === "mongodb";
 
   return (
-    <section className="section section--compact" id="playground">
+    <section ref={sectionRef} className="section section--compact" id="playground">
       <div className="container">
         <div className="section-heading">
           <p className="eyebrow">Query playground · sample data</p>

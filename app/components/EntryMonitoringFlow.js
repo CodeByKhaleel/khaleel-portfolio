@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useInView } from "./useInView";
 
 const stages = ["SCHEDULE", "INTERPRET", "COMPARE", "ROUTE"];
 
@@ -15,6 +16,7 @@ export default function EntryMonitoringFlow() {
   const [activeStage, setActiveStage] = useState(0);
   const [hasUpdate, setHasUpdate] = useState(true);
   const [playing, setPlaying] = useState(true);
+  const [flowRef, active] = useInView();
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -25,12 +27,12 @@ export default function EntryMonitoringFlow() {
   }, []);
 
   useEffect(() => {
-    if (!playing) return undefined;
+    if (!playing || !active) return undefined;
     const timer = window.setInterval(() => {
       setActiveStage((stage) => (stage + 1) % stages.length);
     }, 3900);
     return () => window.clearInterval(timer);
-  }, [playing]);
+  }, [playing, active]);
 
   function selectStage(index) {
     setActiveStage(index);
@@ -38,7 +40,7 @@ export default function EntryMonitoringFlow() {
   }
 
   return (
-    <section className="section section--compact">
+    <section ref={flowRef} className="section section--compact">
       <div className="container">
         <div className="entry-flow">
           <div className="entry-flow-heading">

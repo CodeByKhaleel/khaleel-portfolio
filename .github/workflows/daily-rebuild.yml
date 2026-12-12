@@ -1,6 +1,6 @@
 name: Daily rebuild
 
-# Rebuilds the site on Vercel once a day so the lakehouse project page picks up the latest
+# Rebuilds the site on Vercel once a day, only when the lakehouse repo has new commits, so the lakehouse project page picks up the latest
 # progress.json, commits and docs from its repo. Needs the repo secret VERCEL_DEPLOY_HOOK_URL
 # (Vercel → Project Settings → Git → Deploy Hooks).
 
@@ -23,6 +23,21 @@ jobs:
           if [ -z "$HOOK" ]; then
             echo "VERCEL_DEPLOY_HOOK_URL is not set; skipping."
             exit 0
+          fi
+          # Skip the rebuild unless the lakehouse repo has a commit from the last 25 hours.
+          # Manual runs always deploy. If GitHub can't be reached, deploy to be safe.
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            SINCE=$(date -u -d '25 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+            if COUNT=$(curl --fail --silent --show-error \
+                -H "Accept: application/vnd.github+json" \
+                "https://api.github.com/repos/CodeByKhaleel/education-analytics-lakehouse/commits?since=$SINCE&per_page=1" | jq 'length'); then
+              if [ "$COUNT" = "0" ]; then
+                echo "No lakehouse commits since $SINCE; skipping rebuild."
+                exit 0
+              fi
+            else
+              echo "Could not check the lakehouse repo; rebuilding anyway."
+            fi
           fi
           curl --fail --silent --show-error -X POST "$HOOK" > /dev/null
           echo "Deploy hook triggered."

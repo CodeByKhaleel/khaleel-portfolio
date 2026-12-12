@@ -1,4 +1,4 @@
-import { ToolMark } from "../DataStudio";
+import { ToolMark } from "../ToolMark";
 
 // "Tech used in this project" logo grid. groups: [{ label, tone: "mine" | "team", items: [{ name, role, tools }] }]
 export default function TechStack({ groups, eyebrow = "Stack", title = "Tech used in this project." }) {

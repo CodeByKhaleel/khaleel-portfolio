@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ToolMark } from "../DataStudio";
+import { ToolMark } from "../ToolMark";
 import TiltCard from "./TiltCard";
 import Modal from "./Modal";
 import CheckpointDemo from "./CheckpointDemo";

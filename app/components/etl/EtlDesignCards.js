@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ToolMark } from "../DataStudio";
+import { ToolMark } from "../ToolMark";
 import Modal from "../workflow/Modal";
 import TiltCard from "../workflow/TiltCard";
 import { highlightJsonLine } from "../workflow/jsonHighlight";

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "./workflow/hooks";
+import { useInView } from "./useInView";
 
 // Fictional sample record. `raw` is how the value sits in MongoDB, `value` is what
 // the portal expects after transformation, `label` is the portal's field.
@@ -28,6 +29,7 @@ const variants = {
 
 export default function WorkflowHero({ portalCount }) {
   const reducedMotion = useReducedMotion();
+  const [heroRef, active] = useInView();
   const [portal, setPortal] = useState("A");
   const [activeField, setActiveField] = useState(0);
   const [values, setValues] = useState(() => variants.A.fields.map(() => ""));
@@ -41,6 +43,7 @@ export default function WorkflowHero({ portalCount }) {
       setActiveField(fields.length);
       return undefined;
     }
+    if (!active) return undefined;
     const field = fields[activeField];
     let character = 0;
     let nextTimer;
@@ -56,7 +59,7 @@ export default function WorkflowHero({ portalCount }) {
       window.clearInterval(typeTimer);
       window.clearTimeout(nextTimer);
     };
-  }, [activeField, fields, submitted, reducedMotion]);
+  }, [activeField, fields, submitted, reducedMotion, active]);
 
   useEffect(() => {
     if (activeField !== fields.length || submitted) return undefined;
@@ -65,14 +68,14 @@ export default function WorkflowHero({ portalCount }) {
   }, [activeField, fields.length, submitted]);
 
   useEffect(() => {
-    if (!submitted || reducedMotion) return undefined;
+    if (!submitted || reducedMotion || !active) return undefined;
     const replayTimer = window.setTimeout(() => {
       setValues(fields.map(() => ""));
       setActiveField(0);
       setSubmitted(false);
     }, 2200);
     return () => window.clearTimeout(replayTimer);
-  }, [fields, submitted, reducedMotion]);
+  }, [fields, submitted, reducedMotion, active]);
 
   function choosePortal(nextPortal) {
     setPortal(nextPortal);
@@ -82,7 +85,7 @@ export default function WorkflowHero({ portalCount }) {
   }
 
   return (
-    <section className="page-hero workflow-hero">
+    <section ref={heroRef} className="page-hero workflow-hero">
       <div className="container">
         <nav className="breadcrumb" aria-label="Breadcrumb"><a data-route="/projects/" href="/projects/">Projects</a><span aria-hidden="true">/</span><span>Professional work</span></nav>
         <div className="workflow-hero-grid">

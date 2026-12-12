@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useReducedMotion } from "./workflow/hooks";
+import { useInView } from "./useInView";
 
 const beats = ["Extract from MongoDB", "Transform to portal format", "Fill via extension", "Human checkpoint when needed"];
 
@@ -140,21 +141,22 @@ export default function WorkflowBoard({ portalCount }) {
   const reducedMotion = useReducedMotion();
   const [activeStage, setActiveStage] = useState(0);
   const [autoPlay, setAutoPlay] = useState(true);
+  const [boardRef, active] = useInView();
 
   useEffect(() => { if (reducedMotion) setAutoPlay(false); }, [reducedMotion]);
 
   useEffect(() => {
-    if (!autoPlay) return undefined;
+    if (!autoPlay || !active) return undefined;
     const timer = window.setInterval(() => {
       setActiveStage((stage) => (stage + 1) % stages.length);
     }, 6500);
     return () => window.clearInterval(timer);
-  }, [autoPlay]);
+  }, [autoPlay, active]);
 
   const activeLabel = useMemo(() => stages[activeStage].label, [activeStage]);
 
   return (
-    <section className="section section--compact">
+    <section ref={boardRef} className="section section--compact">
       <div className="container">
         <div className="workflow-board interactive-workflow">
           <div className="workflow-board-header">
