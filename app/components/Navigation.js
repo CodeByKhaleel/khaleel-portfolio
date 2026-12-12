@@ -79,8 +79,10 @@ export default function Navigation() {
   return (
     <header className="site-header">
       <div className="nav-wrap">
-        <Link className="brand" href="/" aria-label="Khaleel home" onClick={() => setOpen(false)}>
-          <span className="brand-mark">Khaleel</span>
+        <Link className="logo" href="/" aria-label="Khaleel, home" onClick={() => setOpen(false)}>
+          <span className="logo-ar" lang="ar" dir="rtl">خليل</span>
+          <span className="logo-divider" aria-hidden="true" />
+          <span className="logo-en">KHALEEL</span>
         </Link>
         <div className="nav-actions">
           <button className="palette-trigger" type="button" onClick={() => window.dispatchEvent(new Event("open-command-palette"))} aria-label="Open command palette (Ctrl K)">
